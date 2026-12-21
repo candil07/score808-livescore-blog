@@ -259,11 +259,6 @@ def build_article(matches, dt, image_rel=None):
             f"image_alt: {yaml_str(image_alt)}",
         ]
     lines += ["---", ""]
-    if image_rel:
-        lines += [
-            f"![{image_alt}]({{{{ '/{image_rel}' | relative_url }}}})",
-            "",
-        ]
     lines += [
         intro,
         "",
