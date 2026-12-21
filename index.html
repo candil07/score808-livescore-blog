@@ -1,22 +1,82 @@
 ---
 layout: default
 title: "Score808 Livescore"
-description: "Score808 Livescore: artikel jadwal bola hari ini, preview pertandingan, hasil, dan highlight dari Liga 1, Premier League, Liga Champions, dan liga dunia lainnya."
+description: "Score808 Livescore: live football scores, today's fixtures and results with team and competition logos, live match tracker and full match centre. Auto-updated every 30 seconds."
 ---
 <section class="hero">
-  <h1>Score808 Livescore: Jadwal Bola Hari Ini dan Artikel Pertandingan</h1>
-  <p>Setiap pagi kami menerbitkan artikel jadwal pertandingan sepak bola hari ini lengkap dengan jam kick-off waktu Indonesia (WIB), daftar kompetisi, dan pertandingan pilihan dari Liga 1, Premier League, Liga Champions, La Liga, Serie A, dan liga dunia lainnya.</p>
-  <p>Untuk memantau skor yang sedang berjalan secara langsung, buka <a href="{{ site.main_site }}">halaman livescore Score808</a>.</p>
+  <div class="hero-copy">
+    <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Live football scores</p>
+    <h1>Score808 Livescore</h1>
+    <p class="hero-sub">Today's fixtures, live scores and results from leagues around the world — with team and competition logos, a live match tracker, and a full match centre for every game.</p>
+  </div>
+  <div class="hero-stats" aria-label="Match summary">
+    <div class="stat"><strong id="stat-live">–</strong><span>Live now</span></div>
+    <div class="stat"><strong id="stat-today">–</strong><span>Matches</span></div>
+    <div class="stat"><strong id="stat-leagues">–</strong><span>Competitions</span></div>
+  </div>
 </section>
 
-<h2>Artikel Terbaru</h2>
-<ul class="post-list">
-  {% for post in site.posts limit: 20 %}
-  <li>
-    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-    <p class="post-meta">{{ post.date | date: "%d-%m-%Y" }}{% if post.categories %} &middot; {{ post.categories | join: ", " }}{% endif %}</p>
-    {% if post.description %}<p class="post-excerpt">{{ post.description }}</p>{% endif %}
-  </li>
-  {% endfor %}
-</ul>
-<p><a href="{{ '/arsip/' | relative_url }}">Lihat semua arsip artikel &rarr;</a></p>
+<section class="tracker-card" aria-label="Live match tracker">
+  <div class="tracker-head">
+    <div>
+      <h2>Live Match Tracker</h2>
+      <p id="tracker-title">Loading the featured live match…</p>
+    </div>
+    <a id="tracker-centre" class="btn btn-ghost" href="{{ site.main_site }}" target="_blank" rel="noopener">Full Match Centre ↗</a>
+  </div>
+  <div class="tracker-frame">
+    <iframe id="tracker-iframe" title="Live match tracker"
+      src="https://widgets-livetracker.nami.com/id/football?profile=g9rzlugz3uxie81&amp;trend=0&amp;id=4633232&amp;timezone=%207%3A00"
+      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+  </div>
+  <p class="tracker-note">Tap <strong>Tracker</strong> on any match below to load it here. The tracker updates live during the match.</p>
+</section>
+
+<section class="board" aria-label="Live scores board">
+  <div class="board-tools">
+    <div class="date-nav" role="group" aria-label="Choose date">
+      <button type="button" id="date-prev" class="icon-btn" aria-label="Previous day">‹</button>
+      <button type="button" id="date-today" class="btn btn-primary">Today</button>
+      <button type="button" id="date-next" class="icon-btn" aria-label="Next day">›</button>
+      <input type="date" id="date-picker" aria-label="Pick a date">
+    </div>
+    <label class="search">
+      <span class="sr-only">Search team or competition</span>
+      <input type="search" id="search" placeholder="Search team or league…" autocomplete="off">
+    </label>
+  </div>
+
+  <div class="board-meta">
+    <h2 id="board-title">Matches</h2>
+    <p class="updated"><span class="live-dot" aria-hidden="true"></span><span id="updated-at">Connecting…</span></p>
+  </div>
+
+  <div class="chips" role="tablist" aria-label="Filter matches">
+    <button type="button" class="chip is-active" data-filter="all">All <span id="count-all"></span></button>
+    <button type="button" class="chip" data-filter="live">Live <span id="count-live"></span></button>
+    <button type="button" class="chip" data-filter="upcoming">Upcoming <span id="count-upcoming"></span></button>
+    <button type="button" class="chip" data-filter="finished">Finished <span id="count-finished"></span></button>
+  </div>
+
+  <div id="matches" class="matches" aria-live="polite">
+    <div class="skeleton" aria-hidden="true"></div>
+    <div class="skeleton" aria-hidden="true"></div>
+    <div class="skeleton" aria-hidden="true"></div>
+    <p class="loading-text">Loading matches…</p>
+  </div>
+</section>
+
+<section class="seo-copy">
+  <h2>Live Football Scores, Fixtures &amp; Results Today</h2>
+  <p>Score808 Livescore follows football matches in real time: scores refresh automatically every 30 seconds, so you can track goals, half-time and full-time results without reloading the page. Every fixture shows the home and away team logos, the competition logo, kick-off time in your local timezone, and the current score.</p>
+  <p>Use the date controls to browse yesterday's results or tomorrow's fixtures, filter by live, upcoming or finished matches, or search for your team. For line-ups, statistics and complete match information, open the <strong>Match Centre</strong> link on any fixture, or watch the momentum of the game in the live tracker above.</p>
+  <h3>Frequently Asked Questions</h3>
+  <h4>How often do the scores update?</h4>
+  <p>Scores and match status refresh automatically every 30 seconds while you keep this page open. The live tracker updates continuously during a match.</p>
+  <h4>Where can I see full match information?</h4>
+  <p>Each match has a Match Centre link with complete information for that fixture on our main site, <a href="{{ site.main_site }}" target="_blank" rel="noopener">tigoals.candil.eu.org</a>.</p>
+  <h4>Which competitions are covered?</h4>
+  <p>Coverage includes the Premier League, Champions League, La Liga, Serie A, Bundesliga, Ligue 1, Liga 1 Indonesia and hundreds of other leagues and cups worldwide, depending on the day's schedule.</p>
+</section>
+
+<script src="{{ '/assets/js/livescore.js' | relative_url }}" defer></script>
