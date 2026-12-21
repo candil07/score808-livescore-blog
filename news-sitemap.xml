@@ -1,0 +1,32 @@
+---
+layout: null
+sitemap: false
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{% assign cutoff = site.time | date: "%s" | minus: 172800 %}
+{% for post in site.posts limit: 50 %}
+  {% assign post_ts = post.date | date: "%s" | plus: 0 %}
+  {% if post_ts > cutoff %}
+  <url>
+    <loc>{{ post.url | absolute_url }}</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Tigoals Livescore</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>{{ post.date | date_to_xmlschema }}</news:publication_date>
+      <news:title>{{ post.title | xml_escape }}</news:title>
+    </news:news>
+    {% if post.image %}
+    <image:image>
+      <image:loc>{{ post.image | absolute_url }}</image:loc>
+      <image:title>{{ post.image_alt | default: post.title | xml_escape }}</image:title>
+    </image:image>
+    {% endif %}
+  </url>
+  {% endif %}
+{% endfor %}
+</urlset>
