@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<article>
+  <p class="post-meta">
+    <a href="{{ '/' | relative_url }}">Beranda</a> &rsaquo;
+    <a href="{{ '/arsip/' | relative_url }}">Artikel</a> &rsaquo;
+    {{ page.date | date: "%d-%m-%Y" }}
+  </p>
+  <h1>{{ page.title }}</h1>
+  <p class="post-meta">Diterbitkan {{ page.date | date: "%d-%m-%Y" }} &middot; oleh Score808{% if page.categories %} &middot; {{ page.categories | join: ", " }}{% endif %}</p>
+  {{ content }}
+  <a class="cta" href="{{ site.main_site }}">Pantau Skor Langsung di Score808 Livescore &rarr;</a>
+  <h2>Artikel Lainnya</h2>
+  <ul>
+    {% for post in site.posts limit: 6 %}
+      {% if post.url != page.url %}
+      <li><a href="{{ post.url | relative_url }}">{{ post.title }}</a></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</article>
