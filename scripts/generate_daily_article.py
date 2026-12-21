@@ -34,7 +34,7 @@ from pathlib import Path
 WIB = timezone(timedelta(hours=7), name="WIB")
 MAIN_SITE = "https://tigoals.candil.eu.org"
 MATCH_CENTRE = MAIN_SITE + "/p/matchday.html?match={match_id}"
-LIVESCORE_BOARD = "https://candil07.github.io/score808-livescore-blog/"
+LIVESCORE_BOARD = "https://livescore.candil.eu.org/"
 DEFAULT_API = "https://api.colatv88xd.cc/api/matches?date={date}"
 MAX_MATCHES = 80
 
