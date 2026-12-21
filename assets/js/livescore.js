@@ -232,7 +232,7 @@
       if (!byDay[key]) {
         var label = "Kick-off to be confirmed";
         if (m.kickoff) {
-          label = m.kickoff.toLocaleDateString([], {
+          label = m.kickoff.toLocaleDateString("en-GB", {
             weekday: "long", day: "numeric", month: "long", year: "numeric"
           });
           if (key === todayStr()) label = "Today · " + label;
@@ -290,7 +290,7 @@
   function boardTitle() {
     var p = state.date.split("-");
     var d = new Date(+p[0], +p[1] - 1, +p[2]);
-    var label = d.toLocaleDateString([], { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+    var label = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
     els.title.textContent = (state.date === todayStr() ? "Today · " : "") + label;
     els.picker.value = state.date;
   }
