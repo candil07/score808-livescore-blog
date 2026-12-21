@@ -2,7 +2,7 @@
 
 Live football scores site for [tigoals.candil.eu.org](https://tigoals.candil.eu.org),
 built with Jekyll (GitHub Pages) and GitHub Actions.
-Live at https://candil07.github.io/score808-livescore-blog/
+Live at https://livescore.candil.eu.org/
 
 ## How it works
 
