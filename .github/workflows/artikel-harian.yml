@@ -1,0 +1,45 @@
+name: Artikel Harian Otomatis
+
+on:
+  schedule:
+    # 23:00 UTC = 06:00 WIB (Asia/Jakarta) setiap hari
+    - cron: "0 23 * * *"
+  workflow_dispatch: {}   # tombol "Run workflow" untuk menjalankan manual
+
+permissions:
+  contents: write         # perlu untuk commit artikel hasil generate
+
+concurrency:
+  group: artikel-harian
+  cancel-in-progress: false
+
+jobs:
+  buat-artikel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ambil repo
+        uses: actions/checkout@v4
+
+      - name: Siapkan Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate artikel jadwal bola hari ini
+        env:
+          # Ganti lewat Settings > Secrets and variables > Actions > Variables
+          # bila suatu saat API pertandingan berubah. Kosong = pakai default.
+          MATCH_API_URL: ${{ vars.MATCH_API_URL }}
+        run: python scripts/generate_daily_article.py
+
+      - name: Commit artikel (hanya jika ada perubahan)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _posts/
+          if git diff --cached --quiet; then
+            echo "Tidak ada artikel baru / perubahan. Selesai."
+          else
+            git commit -m "Artikel otomatis: jadwal bola $(TZ=Asia/Jakarta date +%F)"
+            git push
+          fi
