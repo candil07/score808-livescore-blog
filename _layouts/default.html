@@ -1,18 +1,21 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   {% assign page_title = page.title | default: site.title %}
   {% assign page_desc = page.description | default: site.description %}
-  <title>{% if page.url == "/" %}{{ site.title }}: Jadwal Bola Hari Ini, Skor Langsung &amp; Hasil Pertandingan{% else %}{{ page_title }} | {{ site.title }}{% endif %}</title>
+  <title>{% if page.url == "/" %}Score808 Livescore: Live Football Scores, Fixtures &amp; Results Today{% else %}{{ page_title }} | {{ site.title }}{% endif %}</title>
   <meta name="description" content="{{ page_desc | strip_html | truncate: 160 }}">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-  <meta name="theme-color" content="#04132d">
+  <meta name="theme-color" content="#071426">
   <link rel="canonical" href="{{ page.url | absolute_url }}">
-  <link rel="alternate" hreflang="id" href="{{ page.url | absolute_url }}">
+  <link rel="alternate" hreflang="en" href="{{ page.url | absolute_url }}">
+  <link rel="preconnect" href="https://api.colatv88xd.cc" crossorigin>
+  <link rel="preconnect" href="https://img.cltvap.cc" crossorigin>
+  <link rel="preconnect" href="https://widgets-livetracker.nami.com" crossorigin>
   <meta property="og:type" content="{% if page.date %}article{% else %}website{% endif %}">
-  <meta property="og:locale" content="id_ID">
+  <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="{{ site.title }}">
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ page_desc | strip_html | truncate: 200 }}">
@@ -29,7 +32,7 @@
     "name": {{ site.title | jsonify }},
     "alternateName": "Score808",
     "url": {{ "/" | absolute_url | jsonify }},
-    "inLanguage": "id-ID",
+    "inLanguage": "en",
     "publisher": { "@type": "Organization", "name": "Score808", "url": {{ site.main_site | jsonify }} }
   }
   </script>
@@ -42,7 +45,7 @@
     "description": {{ page_desc | jsonify }},
     "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
     "dateModified": {{ page.date | date_to_xmlschema | jsonify }},
-    "inLanguage": "id-ID",
+    "inLanguage": "en",
     "author": { "@type": "Organization", "name": "Score808" },
     "publisher": { "@type": "Organization", "name": "Score808", "url": {{ site.main_site | jsonify }} },
     "mainEntityOfPage": {{ page.url | absolute_url | jsonify }}
@@ -52,13 +55,16 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap">
-      <a class="logo" href="{{ '/' | relative_url }}">Score808 <span>Livescore</span></a>
-      <nav class="main-nav" aria-label="Navigasi utama">
-        <a href="{{ '/' | relative_url }}">Artikel Terbaru</a>
-        <a href="{{ '/arsip/' | relative_url }}">Arsip</a>
-        <a href="{{ site.main_site }}">Livescore</a>
-        <a href="{{ '/tentang/' | relative_url }}">Tentang</a>
+    <div class="wrap header-inner">
+      <a class="logo" href="{{ '/' | relative_url }}" aria-label="Score808 Livescore home">
+        <span class="logo-ball" aria-hidden="true"></span>
+        <span>Score808 <em>Livescore</em></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}">Live Scores</a>
+        <a href="{{ '/articles/' | relative_url }}">Articles</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a class="nav-cta" href="{{ site.main_site }}" target="_blank" rel="noopener">Main Site</a>
       </nav>
     </div>
   </header>
@@ -67,15 +73,15 @@
   </main>
   <footer class="site-footer">
     <div class="wrap">
-      <p><strong>Score808 Livescore</strong> — artikel jadwal bola harian, preview, dan hasil pertandingan.</p>
+      <p><strong>Score808 Livescore</strong> — live football scores, fixtures, results and match trackers, updated automatically.</p>
       <nav aria-label="Footer">
-        <a href="{{ '/' | relative_url }}">Beranda</a>
-        <a href="{{ '/arsip/' | relative_url }}">Arsip Artikel</a>
-        <a href="{{ site.main_site }}">Skor Langsung</a>
-        <a href="{{ '/tentang/' | relative_url }}">Tentang</a>
-        <a href="{{ '/privasi/' | relative_url }}">Kebijakan Privasi</a>
+        <a href="{{ '/' | relative_url }}">Live Scores</a>
+        <a href="{{ '/articles/' | relative_url }}">Articles</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/privacy/' | relative_url }}">Privacy Policy</a>
+        <a href="{{ site.main_site }}" target="_blank" rel="noopener">tigoals.candil.eu.org</a>
       </nav>
-      <p>Data jadwal dan skor berasal dari penyedia data pihak ketiga dan dapat berubah sewaktu-waktu.</p>
+      <p class="fineprint">Scores, fixtures and team/competition images are provided by third-party data providers and may change at any time. Kick-off times are shown in your local timezone.</p>
     </div>
   </footer>
 </body>
