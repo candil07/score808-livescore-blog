@@ -25,6 +25,9 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Install Pillow (gambar artikel logo tim VS)
+        run: pip install --quiet pillow
+
       - name: Generate artikel jadwal bola hari ini
         env:
           # Ganti lewat Settings > Secrets and variables > Actions > Variables
@@ -36,10 +39,23 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add _posts/
+          git add _posts/ assets/images/
           if git diff --cached --quiet; then
             echo "Tidak ada artikel baru / perubahan. Selesai."
           else
             git commit -m "Artikel otomatis: jadwal bola $(TZ=Asia/Jakarta date +%F)"
             git push
+            # IndexNow: beri tahu mesin pencari (Bing/Yandex/dll) agar
+            # artikel baru cepat terindeks. Google memakai sitemap +
+            # news-sitemap yang sudah terdaftar di robots.txt.
+            TANGGAL=$(TZ=Asia/Jakarta date +%F)
+            TAHUN=$(TZ=Asia/Jakarta date +%Y)
+            BULAN=$(TZ=Asia/Jakarta date +%m)
+            HARI=$(TZ=Asia/Jakarta date +%d)
+            BASE="https://candil07.github.io/score808-livescore-blog"
+            curl -s -X POST "https://api.indexnow.org/indexnow" \
+              -H "Content-Type: application/json; charset=utf-8" \
+              -d "{\"host\":\"candil07.github.io\",\"key\":\"5db0c53b75ba44d39c648a9607bccf0b\",\"keyLocation\":\"$BASE/5db0c53b75ba44d39c648a9607bccf0b.txt\",\"urlList\":[\"$BASE/articles/$TAHUN/$BULAN/$HARI/football-fixtures-today/\",\"$BASE/\",\"$BASE/sitemap.xml\",\"$BASE/news-sitemap.xml\"]}" \
+              || echo "IndexNow ping gagal (tidak fatal)"
+            echo "IndexNow ping terkirim untuk artikel $TANGGAL"
           fi
