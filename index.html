@@ -20,6 +20,19 @@ description: "Tigoals livescore by Score808: follow live football scores, today'
   </div>
 </section>
 
+{% assign latest = site.posts.first %}
+{% if latest %}
+<section class="latest-article" aria-label="Latest article">
+  {% if latest.image %}<a class="latest-thumb" href="{{ latest.url | relative_url }}"><img src="{{ latest.image | relative_url }}" alt="{{ latest.image_alt | default: latest.title | escape }}" width="1200" height="630" loading="lazy"></a>{% endif %}
+  <div class="latest-body">
+    <p class="eyebrow">Latest article · {{ latest.date | date: "%d %B %Y" }}</p>
+    <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
+    {% if latest.description %}<p>{{ latest.description }}</p>{% endif %}
+    <a class="btn btn-primary" href="{{ latest.url | relative_url }}">Read Article →</a>
+  </div>
+</section>
+{% endif %}
+
 <section class="tracker-card" aria-label="Live match tracker">
   <div class="tracker-head">
     <div>
@@ -132,4 +145,4 @@ description: "Tigoals livescore by Score808: follow live football scores, today'
 }
 </script>
 
-<script src="{{ '/assets/js/livescore.js?v=20261221f' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/livescore.js?v=20261222a' | relative_url }}" defer></script>
