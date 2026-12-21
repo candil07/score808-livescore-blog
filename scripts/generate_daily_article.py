@@ -250,7 +250,7 @@ def build_article(matches, dt):
         intro,
         "",
         f"To follow scores as they happen, open the "
-        f"[Score808 Livescore board]({LIVESCORE_BOARD}), which updates "
+        f"[Tigoals Livescore board]({LIVESCORE_BOARD}), which updates "
         f"automatically every 30 seconds.",
         "",
         "## Featured Matches Today",
@@ -297,7 +297,7 @@ def build_article(matches, dt):
         "## How to Follow Live Scores",
         "",
         f"While matches are in play, live scores and LIVE, HT and FT "
-        f"status are available on the [Score808 Livescore board]"
+        f"status are available on the [Tigoals Livescore board]"
         f"({LIVESCORE_BOARD}) with team and competition logos and a live "
         f"match tracker. Complete information for each fixture is on "
         f"the [main Score808 site]({MAIN_SITE}).",
@@ -322,7 +322,7 @@ def build_article(matches, dt):
         "### Where can I see live scores and final results?",
         "",
         f"Live scores, results and the match tracker are on the "
-        f"[Score808 Livescore board]({LIVESCORE_BOARD}); full match "
+        f"[Tigoals Livescore board]({LIVESCORE_BOARD}); full match "
         f"information is available via each fixture's Match Centre link.",
         "",
     ]
