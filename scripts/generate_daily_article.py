@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 """
-Generate 1 artikel jadwal bola per hari untuk GitHub Pages (Jekyll).
+Generate one daily football fixtures article for GitHub Pages (Jekyll).
 
-Sumber data: API pertandingan yang sama dengan yang dipakai situs utama
-Score808 (api.colatv88xd.cc). Ganti lewat environment variable
-MATCH_API_URL bila API berubah. Format URL boleh mengandung {date}
-yang akan diganti tanggal WIB format YYYY-MM-DD.
+Data source: the same match API used by the main Score808 site
+(api.colatv88xd.cc). Override with the MATCH_API_URL environment
+variable; the URL may contain {date}, replaced with the WIB date
+(YYYY-MM-DD).
 
-Contoh:
+Examples:
     python scripts/generate_daily_article.py
     python scripts/generate_daily_article.py --date 2026-12-22
     python scripts/generate_daily_article.py --sample scripts/sample_matches.json
 
-Prinsip:
-- Hanya menulis fakta dari data (tim, kompetisi, jam, status, skor).
-  Tidak mengarang statistik, cedera, atau head-to-head.
-- Jika API gagal / tidak ada pertandingan: exit 1, tidak menerbitkan
-  artikel kosong. Workflow GitHub Actions akan terlihat gagal sehingga
-  bisa dijalankan ulang manual.
-- Jika artikel tanggal itu sudah ada, isinya diperbarui (bukan duplikat).
+Principles:
+- Only facts from the data (teams, competition, kick-off, status, score).
+  No invented statistics, injuries or head-to-head records.
+- If the API fails or returns no matches: exit 1 and publish nothing,
+  so the GitHub Actions run visibly fails and can be re-run manually.
+- If the article for that date already exists, it is updated in place.
+- Each fixture links to its full match centre on the main site.
 """
 
 import argparse
@@ -33,17 +33,19 @@ from pathlib import Path
 
 WIB = timezone(timedelta(hours=7), name="WIB")
 MAIN_SITE = "https://tigoals.candil.eu.org"
+MATCH_CENTRE = MAIN_SITE + "/p/matchday.html?match={match_id}"
+LIVESCORE_BOARD = "https://candil07.github.io/score808-livescore-blog/"
 DEFAULT_API = "https://api.colatv88xd.cc/api/matches?date={date}"
 MAX_MATCHES = 80
 
-HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
-BULAN = [
-    "Januari", "Februari", "Maret", "April", "Mei", "Juni",
-    "Juli", "Agustus", "September", "Oktober", "November", "Desember",
+DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+MONTHS = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December",
 ]
 
-# Kompetisi yang diprioritaskan tampil di atas & jadi "pertandingan pilihan"
-PRIORITAS = [
+# Competitions shown first and used as "featured matches"
+PRIORITY = [
     "indonesia", "liga 1", "premier league", "champions league",
     "la liga", "serie a", "bundesliga", "ligue 1", "europa league",
     "fa cup", "copa del rey", "eredivisie", "saudi",
@@ -51,35 +53,35 @@ PRIORITAS = [
 
 INTRO_TEMPLATES = [
     (
-        "Ada {total} pertandingan sepak bola yang terjadwal pada {tanggal}. "
-        "Artikel ini merangkum jadwal lengkapnya dalam waktu Indonesia (WIB), "
-        "mulai dari {leagues}, beserta pertandingan pilihan yang paling "
-        "layak ditunggu hari ini."
+        "There are {total} football matches scheduled for {date}. "
+        "This article lists the full fixture schedule in Western "
+        "Indonesia Time (WIB, UTC+7), including {leagues}, plus the "
+        "featured matches most worth watching today."
     ),
     (
-        "Pecinta bola disuguhi {total} pertandingan pada {tanggal}. "
-        "Berikut jadwal lengkapnya dalam WIB dari kompetisi seperti "
-        "{leagues}, lengkap dengan jam kick-off dan status pertandingan."
+        "Football fans can look forward to {total} matches on {date}. "
+        "Below is the complete schedule in WIB (UTC+7) from competitions "
+        "such as {leagues}, with kick-off times and match status."
     ),
     (
-        "Jadwal bola hari ini, {tanggal}, diisi {total} pertandingan dari "
-        "berbagai kompetisi, termasuk {leagues}. Simak daftar lengkapnya "
-        "di bawah ini agar tidak melewatkan kick-off tim favorit Anda."
+        "Today's football fixtures for {date} feature {total} matches "
+        "across competitions including {leagues}. Check the full list "
+        "below so you do not miss your team's kick-off."
     ),
 ]
 
 
-def tanggal_id(dt):
-    return f"{HARI[dt.weekday()]}, {dt.day} {BULAN[dt.month - 1]} {dt.year}"
+def date_label(dt):
+    return f"{DAYS[dt.weekday()]}, {dt.day} {MONTHS[dt.month - 1]} {dt.year}"
 
 
 def parse_time(value):
-    """matchTime dari API bisa detik, milidetik, atau string ISO."""
+    """matchTime from the API may be seconds, milliseconds or ISO text."""
     if value in (None, ""):
         return None
     try:
         ts = float(value)
-        if ts < 100_000_000_000:  # detik -> milidetik
+        if ts < 100_000_000_000:  # seconds -> milliseconds
             ts *= 1000
         return datetime.fromtimestamp(ts / 1000, tz=timezone.utc).astimezone(WIB)
     except (TypeError, ValueError, OSError):
@@ -102,36 +104,35 @@ def status_label(match):
         code = int(code)
     except (TypeError, ValueError):
         code = None
-    if "live" in text or match.get("liveStatus") == 2 or code == 2:
-        return "LIVE"
     if code == 4 or "half" in text or text == "ht":
         return "HT"
+    if "live" in text or match.get("liveStatus") == 2 or code == 2:
+        return "LIVE"
     if code in (3, 8, 9) or re.search(r"finished|complete|ended|full.?time|^ft$", text):
         return "FT"
-    return "Belum mulai"
+    return "Upcoming"
 
 
 def priority(league):
     name = league.lower()
-    for i, key in enumerate(PRIORITAS):
+    for i, key in enumerate(PRIORITY):
         if key in name:
             return i
-    return len(PRIORITAS)
+    return len(PRIORITY)
 
 
 def clean(text):
     return str(text or "").replace("|", "-").strip()
 
 
-def jam_label(match, dt):
-    """Jam kick-off WIB; beri tanggal bila jatuh di hari berikutnya
-    (pertandingan Eropa dini hari)."""
+def kickoff_label(match, dt):
+    """Kick-off time in WIB; add the date for next-day (early morning) games."""
     ko = match["kickoff"]
     if not ko:
-        return "--.--"
-    label = ko.strftime("%H.%M")
+        return "--:--"
+    label = ko.strftime("%H:%M")
     if ko.date() != dt.date():
-        label += f" ({ko.day} {BULAN[ko.month - 1][:3]})"
+        label += f" ({ko.day} {MONTHS[ko.month - 1][:3]})"
     return label
 
 
@@ -165,14 +166,12 @@ def fetch_matches(date_str, sample_path=None):
     for m in items:
         if not isinstance(m, dict):
             continue
-        # API ini juga memuat basket (sportId 2) dll. Artikel ini khusus
-        # sepak bola, jadi hanya ambil sportId 1 bila field-nya ada.
+        # The API also carries basketball (sportId 2) etc. Football only.
         sport = m.get("sportId", m.get("sport_id"))
         if sport is not None and str(sport) != "1":
             continue
-        # Nama kompetisi/tim utama dari API berbahasa Vietnam; versi
-        # Inggrisnya (bila ada) tersedia di node_api_data. Utamakan itu
-        # agar artikel berbahasa Indonesia tidak penuh nama Vietnam.
+        # Main team/competition names may be Vietnamese; English versions
+        # live under node_api_data when present. Prefer those.
         node = m.get("node_api_data") or {}
         home = clean(
             (node.get("home_team") or {}).get("name")
@@ -191,7 +190,8 @@ def fetch_matches(date_str, sample_path=None):
         )
         matches.append(
             {
-                "league": league or "Sepak Bola",
+                "id": str(m.get("matchId") or m.get("match_id") or ""),
+                "league": league or "Football",
                 "home": home,
                 "away": away,
                 "kickoff": kickoff,
@@ -211,31 +211,31 @@ def fetch_matches(date_str, sample_path=None):
 
 
 def build_article(matches, dt):
-    tanggal = tanggal_id(dt)
+    date = date_label(dt)
     groups = OrderedDict()
     for m in matches:
         groups.setdefault(m["league"], []).append(m)
     leagues = list(groups.keys())
     league_phrase = ", ".join(leagues[:4])
     if len(leagues) > 4:
-        league_phrase += ", dan kompetisi lainnya"
+        league_phrase += ", and other competitions"
 
-    featured = [m for m in matches if priority(m["league"]) < len(PRIORITAS)][:5] or matches[:5]
+    featured = [m for m in matches if priority(m["league"]) < len(PRIORITY)][:5] or matches[:5]
     top = featured[0]
     title = (
-        f"Jadwal Bola Hari Ini, {tanggal}: "
-        f"{top['home']} vs {top['away']} dan {len(matches) - 1} Pertandingan Lainnya"
+        f"Football Fixtures Today, {date}: "
+        f"{top['home']} vs {top['away']} and {len(matches) - 1} More Matches"
     )
     description = (
-        f"Jadwal bola hari ini {tanggal} lengkap dengan jam kick-off WIB, "
-        f"termasuk {top['home']} vs {top['away']} dan pertandingan "
-        f"liga dunia lainnya."
+        f"Today's football fixtures for {date} with kick-off times in WIB, "
+        f"including {top['home']} vs {top['away']} and matches from "
+        f"leagues around the world."
     )
     if len(description) > 160:
         description = description[:157].rsplit(" ", 1)[0] + "..."
 
     intro = INTRO_TEMPLATES[dt.timetuple().tm_yday % len(INTRO_TEMPLATES)].format(
-        total=len(matches), tanggal=tanggal, leagues=league_phrase
+        total=len(matches), date=date, leagues=league_phrase
     )
 
     lines = [
@@ -243,75 +243,87 @@ def build_article(matches, dt):
         f"title: {yaml_str(title)}",
         f"description: {yaml_str(description)}",
         f"date: {dt.strftime('%Y-%m-%d')} 06:00:00 +0700",
-        "categories: [Jadwal Bola]",
+        "categories: [Fixtures]",
         "tags: [" + ", ".join(yaml_str(x) for x in leagues[:6]) + "]",
         "---",
         "",
         intro,
         "",
-        f"Untuk mengikuti skor yang sedang berjalan, buka halaman "
-        f"[Score808 Livescore]({MAIN_SITE}) yang diperbarui selama "
-        f"pertandingan berlangsung.",
+        f"To follow scores as they happen, open the "
+        f"[Score808 Livescore board]({LIVESCORE_BOARD}), which updates "
+        f"automatically every 30 seconds.",
         "",
-        "## Pertandingan Pilihan Hari Ini",
+        "## Featured Matches Today",
         "",
     ]
     for m in featured:
-        jam = jam_label(m, dt)
+        jam = kickoff_label(m, dt)
+        centre = (
+            f" [Match Centre]({MATCH_CENTRE.format(match_id=m['id'])})"
+            if m["id"] else ""
+        )
         lines.append(
             f"- **{m['home']} vs {m['away']}** — {m['league']}, "
-            f"kick-off pukul {jam} WIB."
+            f"kick-off {jam} WIB.{centre}"
         )
     lines += [
         "",
-        "Pertandingan-pertandingan di atas dipilih dari kompetisi yang "
-        "paling banyak diikuti pembaca Indonesia. Jadwal dapat berubah "
-        "mengikuti keputusan penyelenggara, jadi periksa kembali jam "
-        "kick-off menjelang pertandingan.",
+        "The matches above are selected from the competitions followed "
+        "most closely by our readers. Fixtures can change by decision of "
+        "the organiser, so please double-check kick-off times before "
+        "the match.",
         "",
-        "## Jadwal Lengkap Pertandingan",
+        "## Full Fixture Schedule",
         "",
     ]
     for league, items in groups.items():
-        lines += [f"### {league}", "", "| Jam (WIB) | Pertandingan | Skor / Status |",
-                  "|---|---|---|"]
+        lines += [f"### {league}", "",
+                  "| Kick-off (WIB) | Match | Score / Status | Info |",
+                  "|---|---|---|---|"]
         for m in sorted(items, key=lambda x: x["kickoff"] or datetime.max.replace(tzinfo=WIB)):
-            jam = jam_label(m, dt)
+            jam = kickoff_label(m, dt)
             if m["status"] in ("LIVE", "HT", "FT") and m["home_score"] != "" and m["away_score"] != "":
                 skor = f"{m['home_score']} - {m['away_score']} ({m['status']})"
             else:
                 skor = m["status"]
-            lines.append(f"| {jam} | {m['home']} vs {m['away']} | {skor} |")
+            centre = (
+                f"[Match Centre]({MATCH_CENTRE.format(match_id=m['id'])})"
+                if m["id"] else "-"
+            )
+            lines.append(f"| {jam} | {m['home']} vs {m['away']} | {skor} | {centre} |")
         lines.append("")
 
     lines += [
-        "## Cara Memantau Skor Langsung",
+        "## How to Follow Live Scores",
         "",
-        f"Selama pertandingan berjalan, skor dan status LIVE, HT, dan FT "
-        f"dapat dipantau di [Score808 Livescore]({MAIN_SITE}). Halaman "
-        f"tersebut juga memuat hasil akhir dan highlight pertandingan "
-        f"yang sudah selesai.",
+        f"While matches are in play, live scores and LIVE, HT and FT "
+        f"status are available on the [Score808 Livescore board]"
+        f"({LIVESCORE_BOARD}) with team and competition logos and a live "
+        f"match tracker. Complete information for each fixture is on "
+        f"the [main Score808 site]({MAIN_SITE}).",
         "",
-        "## Pertanyaan Umum",
+        "## Frequently Asked Questions",
         "",
-        f"### Pertandingan apa saja yang dimainkan pada {tanggal}?",
+        f"### Which matches are played on {date}?",
         "",
-        f"Ada {len(matches)} pertandingan terjadwal, di antaranya "
-        f"{top['home']} vs {top['away']} dari {top['league']}, serta "
-        f"pertandingan dari {league_phrase}. Daftar lengkapnya ada pada "
-        f"tabel jadwal di atas.",
+        f"There are {len(matches)} scheduled matches, including "
+        f"{top['home']} vs {top['away']} in the {top['league']}, plus "
+        f"fixtures from {league_phrase}. The full list is in the "
+        f"schedule above.",
         "",
-        "### Jam berapa kick-off pertandingan hari ini?",
+        "### What time do today's matches kick off?",
         "",
-        "Semua jam pada artikel ini menggunakan Waktu Indonesia Barat "
-        "(WIB). Pertandingan pilihan hari ini dimulai pukul "
-        + jam_label(top, dt)
-        + f" WIB ({top['home']} vs {top['away']}).",
+        "All times in this article use Western Indonesia Time (WIB, "
+        "UTC+7). Today's featured match kicks off at "
+        + kickoff_label(top, dt)
+        + f" WIB ({top['home']} vs {top['away']}). The live board shows "
+        "kick-off times in your local timezone.",
         "",
-        "### Di mana melihat skor langsung dan hasil akhir?",
+        "### Where can I see live scores and final results?",
         "",
-        f"Skor langsung, hasil akhir, dan highlight tersedia di "
-        f"[Score808 Livescore]({MAIN_SITE}).",
+        f"Live scores, results and the match tracker are on the "
+        f"[Score808 Livescore board]({LIVESCORE_BOARD}); full match "
+        f"information is available via each fixture's Match Centre link.",
         "",
     ]
     return title, "\n".join(lines)
@@ -319,9 +331,9 @@ def build_article(matches, dt):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--date", help="Tanggal artikel YYYY-MM-DD (default: hari ini WIB)")
-    parser.add_argument("--sample", help="Pakai file JSON contoh, bukan API")
-    parser.add_argument("--out-dir", default="_posts", help="Folder output (default _posts)")
+    parser.add_argument("--date", help="Article date YYYY-MM-DD (default: today WIB)")
+    parser.add_argument("--sample", help="Use a sample JSON file instead of the API")
+    parser.add_argument("--out-dir", default="_posts", help="Output folder (default _posts)")
     args = parser.parse_args()
 
     if args.date:
@@ -332,21 +344,21 @@ def main():
 
     try:
         matches = fetch_matches(date_str, args.sample)
-    except Exception as exc:  # API down / format berubah
-        print(f"ERROR: gagal mengambil data pertandingan: {exc}", file=sys.stderr)
+    except Exception as exc:  # API down / format changed
+        print(f"ERROR: failed to fetch match data: {exc}", file=sys.stderr)
         return 1
 
     if not matches:
-        print(f"ERROR: tidak ada pertandingan untuk {date_str}; artikel tidak diterbitkan.",
+        print(f"ERROR: no matches for {date_str}; article not published.",
               file=sys.stderr)
         return 1
 
     title, content = build_article(matches, dt)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    path = out_dir / f"{date_str}-jadwal-bola-hari-ini.md"
+    path = out_dir / f"{date_str}-football-fixtures-today.md"
     path.write_text(content, encoding="utf-8")
-    print(f"OK: {path} ({len(matches)} pertandingan) - {title}")
+    print(f"OK: {path} ({len(matches)} matches) - {title}")
     return 0
 
 
