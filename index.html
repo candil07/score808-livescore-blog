@@ -1,0 +1,22 @@
+---
+layout: default
+title: "Score808 Livescore"
+description: "Score808 Livescore: artikel jadwal bola hari ini, preview pertandingan, hasil, dan highlight dari Liga 1, Premier League, Liga Champions, dan liga dunia lainnya."
+---
+<section class="hero">
+  <h1>Score808 Livescore: Jadwal Bola Hari Ini dan Artikel Pertandingan</h1>
+  <p>Setiap pagi kami menerbitkan artikel jadwal pertandingan sepak bola hari ini lengkap dengan jam kick-off waktu Indonesia (WIB), daftar kompetisi, dan pertandingan pilihan dari Liga 1, Premier League, Liga Champions, La Liga, Serie A, dan liga dunia lainnya.</p>
+  <p>Untuk memantau skor yang sedang berjalan secara langsung, buka <a href="{{ site.main_site }}">halaman livescore Score808</a>.</p>
+</section>
+
+<h2>Artikel Terbaru</h2>
+<ul class="post-list">
+  {% for post in site.posts limit: 20 %}
+  <li>
+    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+    <p class="post-meta">{{ post.date | date: "%d-%m-%Y" }}{% if post.categories %} &middot; {{ post.categories | join: ", " }}{% endif %}</p>
+    {% if post.description %}<p class="post-excerpt">{{ post.description }}</p>{% endif %}
+  </li>
+  {% endfor %}
+</ul>
+<p><a href="{{ '/arsip/' | relative_url }}">Lihat semua arsip artikel &rarr;</a></p>
