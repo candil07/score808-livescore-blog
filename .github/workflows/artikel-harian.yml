@@ -52,10 +52,10 @@ jobs:
             TAHUN=$(TZ=Asia/Jakarta date +%Y)
             BULAN=$(TZ=Asia/Jakarta date +%m)
             HARI=$(TZ=Asia/Jakarta date +%d)
-            BASE="https://candil07.github.io/score808-livescore-blog"
+            BASE="https://livescore.candil.eu.org"
             curl -s -X POST "https://api.indexnow.org/indexnow" \
               -H "Content-Type: application/json; charset=utf-8" \
-              -d "{\"host\":\"candil07.github.io\",\"key\":\"5db0c53b75ba44d39c648a9607bccf0b\",\"keyLocation\":\"$BASE/5db0c53b75ba44d39c648a9607bccf0b.txt\",\"urlList\":[\"$BASE/articles/$TAHUN/$BULAN/$HARI/football-fixtures-today/\",\"$BASE/\",\"$BASE/sitemap.xml\",\"$BASE/news-sitemap.xml\"]}" \
+              -d "{\"host\":\"livescore.candil.eu.org\",\"key\":\"5db0c53b75ba44d39c648a9607bccf0b\",\"keyLocation\":\"$BASE/5db0c53b75ba44d39c648a9607bccf0b.txt\",\"urlList\":[\"$BASE/articles/$TAHUN/$BULAN/$HARI/football-fixtures-today/\",\"$BASE/\",\"$BASE/sitemap.xml\",\"$BASE/news-sitemap.xml\"]}" \
               || echo "IndexNow ping gagal (tidak fatal)"
             echo "IndexNow ping terkirim untuk artikel $TANGGAL"
           fi
