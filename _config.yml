@@ -1,7 +1,7 @@
 title: "Tigoals Livescore"
 description: "Tigoals livescore by Score808: live football scores, today's fixtures and results with team and competition logos, live match tracker and full match centre, updated every 30 seconds."
-url: "https://candil07.github.io"
-baseurl: "/score808-livescore-blog"
+url: "https://livescore.candil.eu.org"
+baseurl: ""
 lang: "en"
 timezone: "Asia/Jakarta"
 
