@@ -20,7 +20,7 @@ description: "Tigoals livescore by Score808: follow live football scores, today'
   </div>
 </section>
 
-{% assign latest = site.posts.first %}
+{% assign latest = site.posts | where_exp: "p", "p.image" | first %}
 {% if latest %}
 <section class="latest-article" aria-label="Latest article">
   {% if latest.image %}<a class="latest-thumb" href="{{ latest.url | relative_url }}"><img src="{{ latest.image | relative_url }}" alt="{{ latest.image_alt | default: latest.title | escape }}" width="1200" height="630" loading="lazy"></a>{% endif %}
