@@ -173,21 +173,17 @@
       if (+m.homeScore > +m.awayScore) { homeCls = "winner"; awayCls = "loser"; }
       if (+m.awayScore > +m.homeScore) { awayCls = "winner"; homeCls = "loser"; }
     }
-    var trackerBtn = m.trackerId
-      ? '<button type="button" class="btn btn-tracker" data-tracker="' + esc(m.trackerId) +
-        '" data-home="' + esc(m.home) + '" data-away="' + esc(m.away) +
-        '" data-match="' + esc(m.id) + '">Tracker</button>'
-      : "";
-    var centreBtn = m.id
-      ? '<a class="btn" href="' + MATCH_CENTRE + encodeURIComponent(m.id) +
-        '" target="_blank" rel="noopener">Match Centre ↗</a>'
-      : "";
-    return '<div class="match">' + statusHtml(m) +
+    var selected = state.trackerId && m.trackerId === state.trackerId;
+    return '<div class="match' + (selected ? " is-selected" : "") + '" role="button" tabindex="0" ' +
+      'title="Tap to load the live tracker" ' +
+      'data-tracker="' + esc(m.trackerId || "") + '" data-home="' + esc(m.home) +
+      '" data-away="' + esc(m.away) + '" data-match="' + esc(m.id) + '">' +
+      statusHtml(m) +
       '<div class="teams">' +
         teamHtml(m.home, m.homeLogo, m.homeScore, started, homeCls, changed) +
         teamHtml(m.away, m.awayLogo, m.awayScore, started, awayCls, changed) +
       "</div>" +
-      '<div class="match-actions">' + trackerBtn + centreBtn + "</div></div>";
+      '<span class="match-chevron" aria-hidden="true">›</span></div>';
   }
 
   function visibleMatches() {
@@ -246,11 +242,22 @@
   }
 
   function setTracker(id, home, away, matchId) {
-    if (!id) return;
-    state.trackerId = id;
-    els.trackerFrame.src = TRACKER.replace("{id}", encodeURIComponent(id));
+    if (id) {
+      state.trackerId = id;
+      els.trackerFrame.src = TRACKER.replace("{id}", encodeURIComponent(id));
+    }
     els.trackerTitle.textContent = home + " vs " + away;
-    if (matchId) els.trackerCentre.href = MATCH_CENTRE + encodeURIComponent(matchId);
+    if (matchId) {
+      els.trackerCentre.href = MATCH_CENTRE + encodeURIComponent(matchId);
+      els.trackerCentre.textContent = "Open Full Match Centre: " + home + " vs " + away + " ↗";
+    }
+    document.querySelectorAll(".match.is-selected").forEach(function (el) {
+      el.classList.remove("is-selected");
+    });
+    if (id) {
+      var row = document.querySelector('.match[data-tracker="' + id + '"]');
+      if (row) row.classList.add("is-selected");
+    }
   }
 
   function featuredTracker() {
@@ -338,12 +345,41 @@
       render();
     });
   });
-  els.matches.addEventListener("click", function (e) {
-    var btn = e.target.closest("[data-tracker]");
-    if (!btn) return;
-    setTracker(btn.getAttribute("data-tracker"), btn.getAttribute("data-home"),
-      btn.getAttribute("data-away"), btn.getAttribute("data-match"));
+  function pickMatch(row) {
+    if (!row) return;
+    setTracker(row.getAttribute("data-tracker"), row.getAttribute("data-home"),
+      row.getAttribute("data-away"), row.getAttribute("data-match"));
     document.querySelector(".tracker-card").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+  els.matches.addEventListener("click", function (e) {
+    pickMatch(e.target.closest(".match"));
+  });
+  els.matches.addEventListener("keydown", function (e) {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    var row = e.target.closest(".match");
+    if (row) { e.preventDefault(); pickMatch(row); }
+  });
+
+  // Share buttons: native share sheet, fallback to copying the link
+  function shareTigoals(btn) {
+    var data = {
+      title: "Tigoals Livescore",
+      text: "Live football scores, fixtures and match tracker on Tigoals Livescore:",
+      url: window.location.href.split("#")[0]
+    };
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+    } else if (navigator.clipboard) {
+      navigator.clipboard.writeText(data.url).then(function () {
+        var old = btn.textContent;
+        btn.textContent = "Link copied!";
+        setTimeout(function () { btn.textContent = old; }, 2000);
+      });
+    }
+  }
+  ["share-btn", "share-btn-2"].forEach(function (id) {
+    var btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", function () { shareTigoals(btn); });
   });
 
   load();
