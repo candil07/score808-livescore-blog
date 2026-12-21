@@ -8,7 +8,6 @@ image: "/assets/images/articles/2026-12-21-football-fixtures-today.png"
 image_alt: "Malut United vs CLB PSS Sleman - Giải bóng đá Liga 1 Indonesia team logos, Tigoals Livescore football fixtures Monday, 21 December 2026"
 ---
 
-![Malut United vs CLB PSS Sleman - Giải bóng đá Liga 1 Indonesia team logos, Tigoals Livescore football fixtures Monday, 21 December 2026]({{ '/assets/images/articles/2026-12-21-football-fixtures-today.png' | relative_url }})
 
 Football fans can look forward to 80 matches on Monday, 21 December 2026. Below is the complete schedule in WIB (UTC+7) from competitions such as Giải bóng đá Liga 1 Indonesia, Indonesian Super League, Azerbaijan Premier League, Egyptian Premier League, and other competitions, with kick-off times and match status.
 
