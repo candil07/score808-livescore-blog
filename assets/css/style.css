@@ -48,7 +48,7 @@ a:hover{text-decoration:underline}
 .hero h1{font-size:clamp(32px,6vw,52px);line-height:1.05;letter-spacing:-.03em;margin:0 0 10px}
 .hero-sub{color:var(--muted);max-width:600px;margin:0;font-size:16.5px}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
-.btn-youtube{background:linear-gradient(135deg,#ff3b30,#c81e1e);color:#fff;border-color:transparent;font-weight:800}
+.btn.btn-youtube{background:linear-gradient(135deg,#ff3b30,#c81e1e);color:#fff;border-color:transparent;font-weight:800}
 .btn-share{color:var(--accent2)}
 .hero-stats{display:flex;gap:12px}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
