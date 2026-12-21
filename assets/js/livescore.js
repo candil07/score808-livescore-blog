@@ -114,11 +114,13 @@
         trackerId: trackerIdOf(m)
       });
     });
-    var rank = { live: 0, ht: 0, upcoming: 1, finished: 2 };
+    // Sorted by day and kick-off time (chronological). Competition
+    // priority only breaks ties between matches at the same time.
     out.sort(function (a, b) {
-      return (rank[a.status] - rank[b.status]) ||
+      var ta = a.kickoff ? a.kickoff.getTime() : Infinity;
+      var tb = b.kickoff ? b.kickoff.getTime() : Infinity;
+      return (ta - tb) ||
         (priority(a.league) - priority(b.league)) ||
-        ((a.kickoff || 0) - (b.kickoff || 0)) ||
         a.league.localeCompare(b.league);
     });
     return out;
@@ -179,7 +181,9 @@
       'data-tracker="' + esc(m.trackerId || "") + '" data-home="' + esc(m.home) +
       '" data-away="' + esc(m.away) + '" data-match="' + esc(m.id) + '">' +
       statusHtml(m) +
-      '<div class="teams">' +
+      '<div class="teams"><div class="match-league">' +
+        (m.leagueLogo ? '<img src="' + esc(m.leagueLogo) + '" alt="" loading="lazy" onerror="this.remove()">' : "") +
+        "<span>" + esc(m.league) + "</span></div>" +
         teamHtml(m.home, m.homeLogo, m.homeScore, started, homeCls, changed) +
         teamHtml(m.away, m.awayLogo, m.awayScore, started, awayCls, changed) +
       "</div>" +
@@ -220,17 +224,28 @@
         ".</p></div>";
       return;
     }
-    var groups = [], byLeague = {};
+    // Group by day (kick-off date in the visitor's timezone); matches
+    // inside each day are already sorted by kick-off time.
+    var groups = [], byDay = {};
     list.forEach(function (m) {
-      if (!byLeague[m.league]) {
-        byLeague[m.league] = { name: m.league, logo: m.leagueLogo, items: [] };
-        groups.push(byLeague[m.league]);
+      var key = m.kickoff ? dateStr(m.kickoff) : "tbc";
+      if (!byDay[key]) {
+        var label = "Kick-off to be confirmed";
+        if (m.kickoff) {
+          label = m.kickoff.toLocaleDateString([], {
+            weekday: "long", day: "numeric", month: "long", year: "numeric"
+          });
+          if (key === todayStr()) label = "Today · " + label;
+          else if (key === shiftDate(todayStr(), 1)) label = "Tomorrow · " + label;
+          else if (key === shiftDate(todayStr(), -1)) label = "Yesterday · " + label;
+        }
+        byDay[key] = { name: label, items: [] };
+        groups.push(byDay[key]);
       }
-      byLeague[m.league].items.push(m);
+      byDay[key].items.push(m);
     });
     els.matches.innerHTML = groups.map(function (g) {
-      return '<section class="league"><div class="league-head">' +
-        (g.logo ? '<img src="' + esc(g.logo) + '" alt="' + esc(g.name) + ' logo" loading="lazy" onerror="this.remove()">' : "") +
+      return '<section class="league"><div class="league-head day-head">' +
         "<h3>" + esc(g.name) + '</h3><span class="league-count">' + g.items.length +
         (g.items.length === 1 ? " match" : " matches") + "</span></div>" +
         g.items.map(matchHtml).join("") + "</section>";
@@ -249,7 +264,8 @@
     els.trackerTitle.textContent = home + " vs " + away;
     if (matchId) {
       els.trackerCentre.href = MATCH_CENTRE + encodeURIComponent(matchId);
-      els.trackerCentre.textContent = "Open Full Match Centre: " + home + " vs " + away + " ↗";
+      els.trackerCentre.textContent = "Open Full Match Centre ↗";
+      els.trackerCentre.setAttribute("aria-label", "Open full match centre for " + home + " vs " + away);
     }
     document.querySelectorAll(".match.is-selected").forEach(function (el) {
       el.classList.remove("is-selected");
