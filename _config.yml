@@ -1,0 +1,43 @@
+# ============================================================
+# KONFIGURASI SITUS - EDIT 2 BARIS INI SETELAH REPO DIBUAT
+# Contoh repo "score808-livescore-blog" milik user "jalur":
+#   url: "https://jalur.github.io"
+#   baseurl: "/score808-livescore-blog"
+# Jika memakai custom domain (mis. blog.score808.eu.org):
+#   url: "https://blog.score808.eu.org"
+#   baseurl: "https://candil07.github.io"
+# ============================================================
+title: "Score808 Livescore"
+description: "Artikel jadwal bola hari ini, preview pertandingan, hasil, dan highlight sepak bola dari Liga 1, Premier League, Liga Champions, dan liga dunia lainnya."
+url: "https://candil07.github.io"
+baseurl: "/score808-livescore-blog"
+lang: "id-ID"
+timezone: "Asia/Jakarta"
+
+# Situs utama (livescore) - semua artikel menaut ke sini
+main_site: "https://tigoals.candil.eu.org"
+author: "Score808"
+
+permalink: /artikel/:year/:month/:day/:title/
+markdown: kramdown
+
+plugins:
+  - jekyll-sitemap
+  - jekyll-feed
+
+defaults:
+  - scope:
+      path: ""
+      type: "posts"
+    values:
+      layout: "post"
+  - scope:
+      path: ""
+    values:
+      layout: "default"
+
+exclude:
+  - scripts
+  - README.md
+  - Gemfile
+  - Gemfile.lock
