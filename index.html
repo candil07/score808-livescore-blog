@@ -145,4 +145,31 @@ description: "Tigoals livescore by Score808: follow live football scores, today'
 }
 </script>
 
+{% assign sorted_posts = site.posts | sort: "date" | reverse %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Latest Tigoals Livescore Articles",
+  "itemListOrder": "https://schema.org/ItemListOrderDescending",
+  "numberOfItems": {{ sorted_posts | size }},
+  "itemListElement": [
+    {% for post in sorted_posts limit: 5 %}
+    {
+      "@type": "ListItem",
+      "position": {{ forloop.index }},
+      "item": {
+        "@type": "BlogPosting",
+        "headline": {{ post.title | jsonify }},
+        "url": {{ post.url | absolute_url | jsonify }},
+        "datePublished": {{ post.date | date_to_xmlschema | jsonify }},
+        "dateModified": {{ post.date | date_to_xmlschema | jsonify }}{% if post.image %},
+        "image": [{{ post.image | absolute_url | jsonify }}]{% endif %}
+      }
+    }{% unless forloop.last %},{% endunless %}
+    {% endfor %}
+  ]
+}
+</script>
+
 <script src="{{ '/assets/js/livescore.js?v=20261222a' | relative_url }}" defer></script>
