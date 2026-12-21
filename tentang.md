@@ -1,23 +1,28 @@
 ---
 layout: default
-title: "Tentang Score808 Livescore"
-description: "Tentang Score808 Livescore, situs artikel jadwal bola harian dan skor langsung sepak bola untuk pembaca Indonesia."
-permalink: /tentang/
+title: "About Score808 Livescore"
+description: "About Score808 Livescore: live football scores, fixtures, results and match trackers, updated automatically every 30 seconds."
+permalink: /about/
 ---
 
-# Tentang Score808 Livescore
+# About Score808 Livescore
 
-Score808 Livescore adalah situs informasi sepak bola untuk pembaca
-Indonesia. Blog ini menerbitkan artikel jadwal pertandingan setiap hari,
-lengkap dengan jam kick-off waktu Indonesia (WIB), daftar kompetisi,
-dan pertandingan pilihan dari berbagai liga dunia.
+Score808 Livescore is a fast, mobile-friendly football scores site.
+The [live scores board]({{ '/' | relative_url }}) shows today's
+fixtures, live scores and results with team and competition logos,
+refreshing automatically every 30 seconds. Each match includes a live
+tracker and a link to the full match centre with complete match
+information.
 
-Untuk skor yang sedang berjalan, hasil akhir, dan highlight
-pertandingan, kunjungi situs utama kami di
+Every morning we also publish a daily fixtures article covering the
+day's matches and featured games from the Premier League, Champions
+League, La Liga, Serie A, Liga 1 Indonesia and leagues around the
+world. Browse them in the [articles archive]({{ '/articles/' | relative_url }}).
+
+Our main site is
 [tigoals.candil.eu.org](https://tigoals.candil.eu.org).
 
-Data jadwal dan skor berasal dari penyedia data pihak ketiga. Jadwal
-dapat berubah mengikuti keputusan penyelenggara kompetisi, jadi selalu
-cek pembaruan terbaru sebelum pertandingan dimulai.
-
-Kontak: (isi alamat email Anda di sini)
+Scores, fixtures and images come from third-party data providers and
+may change at any time. Kick-off times on the live board are shown in
+your local timezone; article times use Western Indonesia Time (WIB,
+UTC+7).
