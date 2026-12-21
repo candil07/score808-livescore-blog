@@ -191,6 +191,9 @@ def fetch_matches(date_str, sample_path=None):
         matches.append(
             {
                 "id": str(m.get("matchId") or m.get("match_id") or ""),
+                "home_logo": (node.get("home_team") or {}).get("logo") or m.get("homeTeamLogo") or "",
+                "away_logo": (node.get("away_team") or {}).get("logo") or m.get("awayTeamLogo") or "",
+                "league_logo": (node.get("competition") or {}).get("logo") or m.get("competitionLogo") or "",
                 "league": league or "Football",
                 "home": home,
                 "away": away,
@@ -210,7 +213,7 @@ def fetch_matches(date_str, sample_path=None):
     return matches[:MAX_MATCHES]
 
 
-def build_article(matches, dt):
+def build_article(matches, dt, image_rel=None):
     date = date_label(dt)
     groups = OrderedDict()
     for m in matches:
@@ -245,8 +248,23 @@ def build_article(matches, dt):
         f"date: {dt.strftime('%Y-%m-%d')} 06:00:00 +0700",
         "categories: [Fixtures]",
         "tags: [" + ", ".join(yaml_str(x) for x in leagues[:6]) + "]",
-        "---",
-        "",
+    ]
+    image_alt = (
+        f"{top['home']} vs {top['away']} - {top['league']} team logos, "
+        f"Tigoals Livescore football fixtures {date}"
+    )
+    if image_rel:
+        lines += [
+            f"image: {yaml_str('/' + image_rel)}",
+            f"image_alt: {yaml_str(image_alt)}",
+        ]
+    lines += ["---", ""]
+    if image_rel:
+        lines += [
+            f"![{image_alt}]({{{{ '/{image_rel}' | relative_url }}}})",
+            "",
+        ]
+    lines += [
         intro,
         "",
         f"To follow scores as they happen, open the "
@@ -329,6 +347,108 @@ def build_article(matches, dt):
     return title, "\n".join(lines)
 
 
+def _font(size, bold=True):
+    from PIL import ImageFont
+    names = [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold
+        else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold
+        else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ]
+    for name in names:
+        try:
+            return ImageFont.truetype(name, size)
+        except OSError:
+            continue
+    return ImageFont.load_default()
+
+
+def _download_logo(url):
+    if not url:
+        return None
+    try:
+        from PIL import Image
+        import io
+        req = urllib.request.Request(url, headers={"User-Agent": "TigoalsLivescore/1.0"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            return Image.open(io.BytesIO(resp.read())).convert("RGBA")
+    except Exception:
+        return None
+
+
+def _wrap(draw, text, font, max_width):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        trial = (cur + " " + w).strip()
+        if draw.textlength(trial, font=font) <= max_width or not cur:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines[:3]
+
+
+def make_vs_image(match, dt, out_path):
+    """1200x630 featured image: Team A logo VS Team B logo (mobile friendly,
+    Google/OG recommended size). Returns True on success."""
+    try:
+        from PIL import Image, ImageDraw
+    except ImportError:
+        return False
+    W, H = 1200, 630
+    img = Image.new("RGB", (W, H), (7, 20, 38))
+    draw = ImageDraw.Draw(img, "RGBA")
+    # gradient-ish background + accent glows
+    for y in range(H):
+        t = y / H
+        draw.line([(0, y), (W, y)], fill=(int(10 + 4 * t), int(30 - 10 * t), int(56 - 18 * t)))
+    draw.ellipse([-220, -260, 420, 380], fill=(34, 230, 184, 46))
+    draw.ellipse([820, 300, 1420, 900], fill=(56, 189, 248, 46))
+    draw.rectangle([0, 0, W, 10], fill=(34, 230, 184))
+
+    def center(text, y, font, fill):
+        w = draw.textlength(text, font=font)
+        draw.text(((W - w) / 2, y), text, font=font, fill=fill)
+
+    center("TIGOALS LIVESCORE", 44, _font(44), (34, 230, 184))
+    center(match["league"].upper()[:48], 104, _font(30, bold=False), (157, 178, 204))
+
+    cy, r = 312, 122
+    for cx, logo_url, name in [
+        (300, match.get("home_logo"), match["home"]),
+        (900, match.get("away_logo"), match["away"]),
+    ]:
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 255, 255))
+        draw.ellipse([cx - r, cy - r, cx + r, cy + r], outline=(34, 230, 184), width=6)
+        logo = _download_logo(logo_url)
+        if logo is not None:
+            logo.thumbnail((190, 190))
+            img.paste(logo, (cx - logo.width // 2, cy - logo.height // 2), logo)
+        else:
+            initial = (name[:1] or "?").upper()
+            f = _font(110)
+            w = draw.textlength(initial, font=f)
+            draw.text((cx - w / 2, cy - 66), initial, font=f, fill=(11, 32, 56))
+        lines = _wrap(draw, name, _font(40), 420)
+        ty = cy + r + 22
+        for line in lines:
+            w = draw.textlength(line, font=_font(40))
+            draw.text((cx - w / 2, ty), line, font=_font(40), fill=(242, 246, 252))
+            ty += 48
+
+    draw.ellipse([600 - 62, cy - 62, 600 + 62, cy + 62], fill=(250, 204, 21))
+    f = _font(52)
+    w = draw.textlength("VS", font=f)
+    draw.text((600 - w / 2, cy - 34), "VS", font=f, fill=(7, 20, 38))
+
+    center(f"Football Fixtures Today · {date_label(dt)}", H - 46, _font(28, bold=False), (157, 178, 204))
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    img.save(out_path, "PNG", optimize=True)
+    return True
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", help="Article date YYYY-MM-DD (default: today WIB)")
@@ -353,7 +473,14 @@ def main():
               file=sys.stderr)
         return 1
 
-    title, content = build_article(matches, dt)
+    featured = [m for m in matches if priority(m["league"]) < len(PRIORITY)][:5] or matches[:5]
+    image_rel = f"assets/images/articles/{date_str}-football-fixtures-today.png"
+    image_path = Path(args.out_dir).parent / image_rel
+    if not make_vs_image(featured[0], dt, image_path):
+        image_rel = None
+        print("WARN: featured image skipped (Pillow unavailable)", file=sys.stderr)
+
+    title, content = build_article(matches, dt, image_rel=image_rel)
     out_dir = Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{date_str}-football-fixtures-today.md"
