@@ -1,19 +1,18 @@
 ---
 layout: default
-title: "Kebijakan Privasi"
-description: "Kebijakan privasi Score808 Livescore."
-permalink: /privasi/
+title: "Privacy Policy"
+description: "Privacy policy for Score808 Livescore."
+permalink: /privacy/
 ---
 
-# Kebijakan Privasi
+# Privacy Policy
 
-Situs ini adalah situs statis. Kami tidak meminta Anda membuat akun
-dan tidak mengumpulkan data pribadi melalui formulir di situs ini.
+This is a static website. We do not ask you to create an account and
+we do not collect personal data through forms on this site.
 
-Penyedia hosting dan layanan pihak ketiga yang tertaut dari situs ini
-dapat mencatat data teknis kunjungan (seperti alamat IP dan jenis
-perangkat) sesuai kebijakan mereka masing-masing. Jika di kemudian
-hari situs ini memasang iklan atau analitik, halaman ini akan
-diperbarui untuk menjelaskannya.
-
-Pertanyaan tentang privasi: (isi alamat email Anda di sini)
+The live scores board loads match data, team and competition images,
+and a live match tracker from third-party providers. Those providers,
+the hosting provider, and external sites linked from here may log
+technical visit data (such as IP address and device type) under their
+own policies. If advertising or analytics are added in the future,
+this page will be updated to explain them.
