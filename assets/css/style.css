@@ -190,7 +190,7 @@ th{background:rgba(255,255,255,.07);color:#fff}
   .stat{flex:1;min-width:0;padding:12px 8px}
   .tracker-card,.board{padding:15px;border-radius:16px}
   .tracker-card{padding:12px}
-  .tracker-frame{aspect-ratio:auto;height:min(72vh,540px);min-height:420px}
+  .tracker-frame{aspect-ratio:1920/1080;height:auto;min-height:0;max-height:none}
   .latest-article{grid-template-columns:1fr;padding:14px}
   .latest-body .btn{width:100%;justify-content:center}
   .search{max-width:none;flex-basis:100%}
