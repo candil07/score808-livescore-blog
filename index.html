@@ -1,13 +1,17 @@
 ---
 layout: default
-title: "Score808 Livescore"
-description: "Score808 Livescore: live football scores, today's fixtures and results with team and competition logos, live match tracker and full match centre. Auto-updated every 30 seconds."
+title: "Tigoals Livescore"
+description: "Tigoals livescore by Score808: follow live football scores, today's fixtures and results with team and competition logos, a live match tracker and full match centre for every game."
 ---
 <section class="hero">
   <div class="hero-copy">
-    <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Live football scores</p>
-    <h1>Score808 Livescore</h1>
-    <p class="hero-sub">Today's fixtures, live scores and results from leagues around the world — with team and competition logos, a live match tracker, and a full match centre for every game.</p>
+    <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Tigoals · live football scores</p>
+    <h1>Tigoals Livescore</h1>
+    <p class="hero-sub">Every goal, every league, one fast board. Tigoals tracks today's football fixtures, live scores and final results with team crests, competition logos and a live match tracker — refreshed every 30 seconds, no reload needed.</p>
+    <div class="hero-actions">
+      <a class="btn btn-youtube" href="https://www.youtube.com/@CandilProStudio?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe @CandilProStudio</a>
+      <button type="button" class="btn btn-share" id="share-btn">Share Tigoals</button>
+    </div>
   </div>
   <div class="hero-stats" aria-label="Match summary">
     <div class="stat"><strong id="stat-live">–</strong><span>Live now</span></div>
@@ -22,17 +26,21 @@ description: "Score808 Livescore: live football scores, today's fixtures and res
       <h2>Live Match Tracker</h2>
       <p id="tracker-title">Loading the featured live match…</p>
     </div>
-    <a id="tracker-centre" class="btn btn-ghost" href="{{ site.main_site }}" target="_blank" rel="noopener">Full Match Centre ↗</a>
   </div>
   <div class="tracker-frame">
-    <iframe id="tracker-iframe" title="Live match tracker"
+    <iframe id="tracker-iframe" title="Tigoals live match tracker"
       src="https://widgets-livetracker.nami.com/id/football?profile=g9rzlugz3uxie81&amp;trend=0&amp;id=4633232&amp;timezone=%207%3A00"
       loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
   </div>
-  <p class="tracker-note">Tap <strong>Tracker</strong> on any match below to load it here. The tracker updates live during the match.</p>
+  <div class="tracker-actions">
+    <a id="tracker-centre" class="btn btn-primary btn-centre" href="{{ site.main_site }}" target="_blank" rel="noopener">Open Full Match Centre ↗</a>
+    <a class="btn btn-youtube" href="https://www.youtube.com/@CandilProStudio?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe</a>
+    <button type="button" class="btn btn-share" id="share-btn-2">Share</button>
+  </div>
+  <p class="tracker-note">Tap any match below and its live tracker loads here instantly. The tracker keeps updating throughout the match.</p>
 </section>
 
-<section class="board" aria-label="Live scores board">
+<section class="board" aria-label="Tigoals live scores board">
   <div class="board-tools">
     <div class="date-nav" role="group" aria-label="Choose date">
       <button type="button" id="date-prev" class="icon-btn" aria-label="Previous day">‹</button>
@@ -67,16 +75,61 @@ description: "Score808 Livescore: live football scores, today's fixtures and res
 </section>
 
 <section class="seo-copy">
-  <h2>Live Football Scores, Fixtures &amp; Results Today</h2>
-  <p>Score808 Livescore follows football matches in real time: scores refresh automatically every 30 seconds, so you can track goals, half-time and full-time results without reloading the page. Every fixture shows the home and away team logos, the competition logo, kick-off time in your local timezone, and the current score.</p>
-  <p>Use the date controls to browse yesterday's results or tomorrow's fixtures, filter by live, upcoming or finished matches, or search for your team. For line-ups, statistics and complete match information, open the <strong>Match Centre</strong> link on any fixture, or watch the momentum of the game in the live tracker above.</p>
-  <h3>Frequently Asked Questions</h3>
-  <h4>How often do the scores update?</h4>
-  <p>Scores and match status refresh automatically every 30 seconds while you keep this page open. The live tracker updates continuously during a match.</p>
-  <h4>Where can I see full match information?</h4>
-  <p>Each match has a Match Centre link with complete information for that fixture on our main site, <a href="{{ site.main_site }}" target="_blank" rel="noopener">tigoals.candil.eu.org</a>.</p>
-  <h4>Which competitions are covered?</h4>
-  <p>Coverage includes the Premier League, Champions League, La Liga, Serie A, Bundesliga, Ligue 1, Liga 1 Indonesia and hundreds of other leagues and cups worldwide, depending on the day's schedule.</p>
+  <h2>Tigoals: Live Scores, Fixtures and Results in One Place</h2>
+  <p>Looking for <strong>Tigoals</strong> livescore? You are in the right place. This Tigoals scoreboard follows football around the clock: kick-off times in your own timezone, goals the moment they go in, half-time and full-time results, and the crest of every team and competition so you can spot your match at a glance.</p>
+  <p>What makes the Tigoals board different is the live tracker. Tap any fixture and the match animation loads above, showing momentum and pressure as the game unfolds — while the score list keeps refreshing itself every 30 seconds in the background. Need line-ups, statistics or complete match information? The Match Centre button under the tracker opens the full page for the selected game on <a href="{{ site.main_site }}" target="_blank" rel="noopener">tigoals.candil.eu.org</a>.</p>
+  <p>Coverage spans the Premier League, Champions League, La Liga, Serie A, Bundesliga, Ligue 1 and Liga 1 Indonesia, plus hundreds of smaller leagues and cups that other score sites skip. Use the date arrows for yesterday's results or tomorrow's fixtures, filter to live games only on busy nights, or search straight for your club. A fresh Tigoals fixtures article is also published every morning in our <a href="{{ '/articles/' | relative_url }}">articles archive</a>.</p>
+  <h3>Tigoals Livescore — Frequently Asked Questions</h3>
+  <h4>What is Tigoals?</h4>
+  <p>Tigoals is a football livescore service by Score808 and Candil Pro Studio. It provides live scores, today's fixtures, results and a live match tracker for leagues worldwide, with full match information on tigoals.candil.eu.org.</p>
+  <h4>How fast do Tigoals scores update?</h4>
+  <p>The scoreboard refreshes automatically every 30 seconds while the page stays open, and the live match tracker updates continuously during a match. You never need to reload the page to see a new goal.</p>
+  <h4>How do I watch the tracker for a specific match?</h4>
+  <p>Tap or click any match in the list and its live tracker loads in the panel at the top of the page. The Match Centre button below the tracker then opens complete information for that exact fixture.</p>
+  <h4>Where can I follow Tigoals highlights and updates?</h4>
+  <p>Subscribe to <a href="https://www.youtube.com/@CandilProStudio?sub_confirmation=1" target="_blank" rel="noopener">@CandilProStudio on YouTube</a> for football content and updates, and share this Tigoals livescore page with fellow fans using the Share button.</p>
 </section>
 
-<script src="{{ '/assets/js/livescore.js?v=20261221b' | relative_url }}" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "Tigoals Livescore: Live Football Scores, Fixtures & Results Today",
+  "url": {{ "/" | absolute_url | jsonify }},
+  "inLanguage": "en",
+  "description": "Tigoals livescore by Score808: live football scores, today's fixtures and results with team and competition logos, live match tracker and full match centre.",
+  "isPartOf": { "@type": "WebSite", "name": "Tigoals Livescore", "url": {{ "/" | absolute_url | jsonify }} },
+  "about": { "@type": "Thing", "name": "Football live scores" },
+  "publisher": { "@id": {{ "/" | absolute_url | append: "#organization" | jsonify }} }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What is Tigoals?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Tigoals is a football livescore service by Score808 and Candil Pro Studio. It provides live scores, today's fixtures, results and a live match tracker for leagues worldwide, with full match information on tigoals.candil.eu.org." }
+    },
+    {
+      "@type": "Question",
+      "name": "How fast do Tigoals scores update?",
+      "acceptedAnswer": { "@type": "Answer", "text": "The scoreboard refreshes automatically every 30 seconds while the page stays open, and the live match tracker updates continuously during a match. You never need to reload the page to see a new goal." }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I watch the tracker for a specific match?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Tap or click any match in the list and its live tracker loads in the panel at the top of the page. The Match Centre button below the tracker then opens complete information for that exact fixture." }
+    },
+    {
+      "@type": "Question",
+      "name": "Where can I follow Tigoals highlights and updates?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Subscribe to @CandilProStudio on YouTube for football content and updates, and share the Tigoals livescore page with fellow fans using the Share button." }
+    }
+  ]
+}
+</script>
+
+<script src="{{ '/assets/js/livescore.js?v=20261221c' | relative_url }}" defer></script>
