@@ -225,10 +225,8 @@ def build_article(matches, dt, image_rel=None):
 
     featured = [m for m in matches if priority(m["league"]) < len(PRIORITY)][:5] or matches[:5]
     top = featured[0]
-    title = (
-        f"Football Fixtures Today, {date}: "
-        f"{top['home']} vs {top['away']} and {len(matches) - 1} More Matches"
-    )
+    short_date = dt.strftime("%d %b %Y")
+    title = f"Football Fixtures Today ({short_date}): {top['home']} vs {top['away']}"
     description = (
         f"Today's football fixtures for {date} with kick-off times in WIB, "
         f"including {top['home']} vs {top['away']} and matches from "
