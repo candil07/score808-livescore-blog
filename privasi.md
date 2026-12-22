@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Privacy Policy"
-description: "Privacy policy for Score808 Livescore."
+description: "Privacy policy for Tigoals Livescore by Score808: what data this live football scores website collects, how cookies and analytics are used, and your rights."
 permalink: /privacy/
 ---
 
