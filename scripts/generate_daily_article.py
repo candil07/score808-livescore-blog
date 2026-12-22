@@ -233,7 +233,7 @@ def build_article(matches, dt, image_rel=None):
     if len(seo_title) > 60:
         seo_title = f"Football Fixtures Today ({dt.strftime('%d %b %Y')}) | Tigoals"
     description = (
-        f"Today's football fixtures for {date} with kick-off times in WIB, "
+        f"Football fixtures for {date} with kick-off times in WIB, "
         f"including {top['home']} vs {top['away']} and matches from "
         f"leagues around the world."
     )
