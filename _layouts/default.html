@@ -6,7 +6,7 @@
   {% assign page_title = page.title | default: site.title %}
   {% assign page_desc = page.description | default: site.description %}
   {% if page.seo_title %}<title>{{ page.seo_title }}</title>{% elsif page.url == "/" %}<title>Tigoals Livescore: Live Football Scores &amp; Fixtures Today</title>{% elsif page_title.size > 50 %}<title>{{ page_title }}</title>{% else %}<title>{{ page_title }} | {{ site.title }}</title>{% endif %}
-  <meta name="description" content="{{ page_desc | strip_html | truncate: 160 }}">
+  <meta name="description" content="{{ page_desc | strip_html | truncate: 160 | escape }}">
   <meta name="keywords" content="tigoals, tigoals livescore, score808, score808 livescore, live football scores, football fixtures today, live score, match tracker">
   <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
   <meta name="yandex-verification" content="baaa2b92c5446578">
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:site_name" content="{{ site.title }}">
   <meta property="og:title" content="{{ page_title }}">
-  <meta property="og:description" content="{{ page_desc | strip_html | truncate: 200 }}">
+  <meta property="og:description" content="{{ page_desc | strip_html | truncate: 200 | escape }}">
   <meta property="og:url" content="{{ page.url | absolute_url }}">
   {% if page.image %}<meta property="og:image" content="{{ page.image | absolute_url }}">
   <meta property="og:image:width" content="1200">
@@ -32,7 +32,7 @@
   <meta name="twitter:card" content="{% if page.image %}summary_large_image{% else %}summary{% endif %}">
   {% if page.image %}<meta name="twitter:image" content="{{ page.image | absolute_url }}">{% endif %}
   <meta name="twitter:title" content="{{ page_title }}">
-  <meta name="twitter:description" content="{{ page_desc | strip_html | truncate: 200 }}">
+  <meta name="twitter:description" content="{{ page_desc | strip_html | truncate: 200 | escape }}">
   <link rel="stylesheet" href="{{ '/assets/css/style.css?v=20261222c' | relative_url }}">
   <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | absolute_url }}">
   <script type="application/ld+json">
