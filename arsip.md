@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Football Fixtures Articles"
-description: "Daily football fixtures articles from Tigoals Livescore: today's matches, kick-off times and featured games from leagues worldwide, updated daily."
+description: "Daily football fixtures articles from Tigoals Livescore: matches, kick-off times and featured games from leagues worldwide, updated every morning."
 permalink: /articles/
 ---
 
