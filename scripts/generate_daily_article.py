@@ -227,6 +227,11 @@ def build_article(matches, dt, image_rel=None):
     top = featured[0]
     short_date = dt.strftime("%d %b %Y")
     title = f"Football Fixtures Today ({short_date}): {top['home']} vs {top['away']}"
+    seo_home = top["home"].removeprefix("CLB ")
+    seo_away = top["away"].removeprefix("CLB ")
+    seo_title = f"Football Fixtures Today ({dt.strftime('%d %b')}): {seo_home} vs {seo_away}"
+    if len(seo_title) > 60:
+        seo_title = f"Football Fixtures Today ({dt.strftime('%d %b %Y')}) | Tigoals"
     description = (
         f"Today's football fixtures for {date} with kick-off times in WIB, "
         f"including {top['home']} vs {top['away']} and matches from "
@@ -242,6 +247,7 @@ def build_article(matches, dt, image_rel=None):
     lines = [
         "---",
         f"title: {yaml_str(title)}",
+        f"seo_title: {yaml_str(seo_title)}",
         f"description: {yaml_str(description)}",
         f"date: {dt.strftime('%Y-%m-%d')} 06:00:00 +0700",
         "categories: [Fixtures]",
