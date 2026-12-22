@@ -29,9 +29,13 @@ at 06.00 WIB. For scores updating in real time, open the
 {% for post in sorted_posts %}
   {% if latest and post.url == latest.url %}{% continue %}{% endif %}
   <li>
-    <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-    <p class="post-meta">{{ post.date | date: "%d %B %Y" }}{% if post.categories %} &middot; {{ post.categories | join: ", " }}{% endif %}</p>
-    {% if post.description %}<p class="post-excerpt">{{ post.description }}</p>{% endif %}
+    {% assign thumb = post.image | default: latest.image %}
+    {% if thumb %}<a class="post-thumb" href="{{ post.url | relative_url }}"><img src="{{ thumb | relative_url }}" alt="{{ post.image_alt | default: post.title | escape }}" width="1200" height="630" loading="lazy"></a>{% endif %}
+    <div class="post-body">
+      <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p class="post-meta">{{ post.date | date: "%d %B %Y" }}{% if post.categories %} &middot; {{ post.categories | join: ", " }}{% endif %}</p>
+      {% if post.description %}<p class="post-excerpt">{{ post.description }}</p>{% endif %}
+    </div>
   </li>
 {% endfor %}
 </ul>
