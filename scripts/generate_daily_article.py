@@ -237,8 +237,8 @@ def build_article(matches, dt, image_rel=None):
         f"including {top['home']} vs {top['away']} and matches from "
         f"leagues around the world."
     )
-    if len(description) > 160:
-        description = description[:157].rsplit(" ", 1)[0] + "..."
+    if len(description) > 155:
+        description = description[:152].rsplit(" ", 1)[0] + "..."
 
     intro = INTRO_TEMPLATES[dt.timetuple().tm_yday % len(INTRO_TEMPLATES)].format(
         total=len(matches), date=date, leagues=league_phrase
