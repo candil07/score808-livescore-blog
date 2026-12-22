@@ -182,7 +182,7 @@
       '" data-away="' + esc(m.away) + '" data-match="' + esc(m.id) + '">' +
       statusHtml(m) +
       '<div class="teams"><div class="match-league">' +
-        (m.leagueLogo ? '<img src="' + esc(m.leagueLogo) + '" alt="" loading="lazy" onerror="this.remove()">' : "") +
+        (m.leagueLogo ? '<img src="' + esc(m.leagueLogo) + '" alt="' + esc(m.league) + ' logo" loading="lazy" onerror="this.remove()">' : "") +
         "<span>" + esc(m.league) + "</span></div>" +
         teamHtml(m.home, m.homeLogo, m.homeScore, started, homeCls, changed) +
         teamHtml(m.away, m.awayLogo, m.awayScore, started, awayCls, changed) +
