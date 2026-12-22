@@ -1,5 +1,5 @@
 ---
-title: "Football Fixtures Today, Monday, 21 December 2026: Malut United vs CLB PSS Sleman and 79 More Matches"
+title: "Football Fixtures Today (21 Dec 2026): Malut United vs CLB PSS Sleman"
 description: "Today's football fixtures for Monday, 21 December 2026 with kick-off times in WIB, including Malut United vs CLB PSS Sleman and matches from leagues around..."
 date: 2026-12-21 06:00:00 +0700
 categories: [Fixtures]
