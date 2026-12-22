@@ -1,7 +1,7 @@
 ---
 title: "Football Fixtures Today (22 Dec 2026): Malut United vs CLB PSS Sleman"
 seo_title: "Football Fixtures Today (22 Dec): Malut United vs PSS Sleman"
-description: "Today's football fixtures for Tuesday, 22 December 2026 with kick-off times in WIB, including Malut United vs CLB PSS Sleman and matches from leagues..."
+description: "Football fixtures for Tuesday, 22 December 2026 with kick-off times in WIB, including Malut United vs CLB PSS Sleman and matches from leagues..."
 date: 2026-12-22 06:00:00 +0700
 categories: [Fixtures]
 tags: ["Giải bóng đá Liga 1 Indonesia", "Indonesian Super League", "Azerbaijan Premier League", "Egyptian Premier League", "Saudi Arabia Division 1", "Vietnam National Champion League"]
@@ -9,7 +9,7 @@ image: "/assets/images/articles/2026-12-22-football-fixtures-today.png"
 image_alt: "Malut United vs CLB PSS Sleman - Giải bóng đá Liga 1 Indonesia team logos, Tigoals Livescore football fixtures Tuesday, 22 December 2026"
 ---
 
-Today's football fixtures for Tuesday, 22 December 2026 feature 75 matches across competitions including Giải bóng đá Liga 1 Indonesia, Indonesian Super League, Azerbaijan Premier League, Egyptian Premier League, and other competitions. Check the full list below so you do not miss your team's kick-off.
+Football fixtures for Tuesday, 22 December 2026 feature 75 matches across competitions including Giải bóng đá Liga 1 Indonesia, Indonesian Super League, Azerbaijan Premier League, Egyptian Premier League, and other competitions. Check the full list below so you do not miss your team's kick-off.
 
 To follow scores as they happen, open the [Tigoals Livescore board](https://livescore.candil.eu.org/), which updates automatically every 30 seconds.
 
