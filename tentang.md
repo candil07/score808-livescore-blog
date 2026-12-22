@@ -1,6 +1,7 @@
 ---
 layout: default
 title: "About Tigoals Livescore"
+seo_title: "About Tigoals Livescore | Score808"
 description: "About Tigoals Livescore by Score808: live football scores, fixtures, results and match trackers, updated automatically every 30 seconds."
 permalink: /about/
 ---
