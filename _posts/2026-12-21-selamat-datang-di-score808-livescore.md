@@ -1,5 +1,6 @@
 ---
 title: "Welcome to Score808 Livescore: Live Scores and Daily Fixtures"
+seo_title: "Welcome to Tigoals Livescore | Score808"
 description: "Score808 Livescore brings you live football scores with team and competition logos, a live match tracker, and a daily fixtures article every morning."
 date: 2026-12-21 06:00:00 +0700
 categories: [Announcement]
