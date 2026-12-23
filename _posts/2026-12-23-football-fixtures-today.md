@@ -73,7 +73,7 @@ The matches above are selected from the competitions followed most closely by ou
 
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
-| 09:00 | Club America Nữ vs Monterrey Nữ | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=vrqwni084r6i4qn) |
+| 09:00 | Club America Nữ vs Monterrey Nữ | 1 - 2 (LIVE) | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=vrqwni084r6i4qn) |
 
 ### Japanese Emperor's Cup
 
