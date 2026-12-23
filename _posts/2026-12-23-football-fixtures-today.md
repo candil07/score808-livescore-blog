@@ -23,7 +23,23 @@ To follow scores as they happen, open the [Tigoals Livescore board](https://live
 
 The matches above are selected from the competitions followed most closely by our readers. Fixtures can change by decision of the organiser, so please double-check kick-off times before the match.
 
+## Matches to Watch Today
+
+### Madura United vs Persita Tangerang
+
+Persita Tangerang travel to face Madura United in the Indonesian Super League, starting at 15:30 WIB. Both teams will be chasing all three points, which should make for an open game. Live scores update every 30 seconds on our scoreboard while the match is in play.
+
+### Persib Bandung vs Bhayangkara Presisi Indonesia FC
+
+In the Indonesian Super League, Persib Bandung meet Bhayangkara Presisi Indonesia FC at 19:00 WIB. It is one of the fixtures our readers follow most closely today, and the result could shape the mood around both clubs this week. Bookmark the live board so you do not miss a goal.
+
+### Borneo FC Samarinda vs Arema FC
+
+Borneo FC Samarinda versus Arema FC is on the Indonesian Super League schedule for 15:30 (24 Dec) WIB. Whether you support the home side or the visitors, this is a fixture worth keeping an eye on. The tracker above the score list shows momentum as the match unfolds.
+
 ## Full Fixture Schedule
+
+Below is the complete list of today's fixtures grouped by competition, with kick-off times converted to Western Indonesia Time (WIB, UTC+7) for our readers. Use the search and filters on the live board if you only want to follow one league or club.
 
 ### Indonesian Super League
 
@@ -231,3 +247,7 @@ All times in this article use Western Indonesia Time (WIB, UTC+7). Today's featu
 ### Where can I see live scores and final results?
 
 Live scores, results and the match tracker are on the [Tigoals Livescore board](https://livescore.candil.eu.org/); full match information is available via each fixture's Match Centre link.
+
+## About This Fixtures Guide
+
+This daily guide is prepared by the Tigoals Livescore team at Score808 and Candil Pro Studio to help football fans plan their matchday. Fixture data is checked every morning, kick-off times are converted to WIB, and featured matches are selected from the competitions our readers follow most. Tigoals provides scores, schedules and match information only; we do not offer betting services or live streaming of matches. Team and competition names and logos belong to their respective owners and are shown for identification purposes.
