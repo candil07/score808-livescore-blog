@@ -111,6 +111,27 @@
   </header>
   <main class="wrap">
     {{ content }}
+    {% if page.date %}
+    <div id="in-article-ad" style="margin:28px auto;max-width:760px;text-align:center">
+      <ins class="adsbygoogle" style="display:block; text-align:center;"
+           data-ad-layout="in-article" data-ad-format="fluid"
+           data-ad-client="ca-pub-6264483052991753"
+           data-ad-slot="1744905354"></ins>
+    </div>
+    <script>
+      (function () {
+        var ad = document.getElementById('in-article-ad');
+        var heads = document.querySelectorAll('main h2');
+        for (var i = 0; i < heads.length; i++) {
+          if (/Frequently Asked Questions/i.test(heads[i].textContent)) {
+            heads[i].parentNode.insertBefore(ad, heads[i]);
+            break;
+          }
+        }
+        (adsbygoogle = window.adsbygoogle || []).push({});
+      })();
+    </script>
+    {% endif %}
   </main>
   <footer class="site-footer">
     <div class="wrap">
