@@ -4,12 +4,12 @@ seo_title: "Football Fixtures Today (24 Dec 2026) | Tigoals"
 description: "Football fixtures for Thursday, 24 December 2026 with kick-off times in WIB, including Borneo FC Samarinda vs Arema FC and matches from leagues around..."
 date: 2026-12-24 06:00:00 +0700
 categories: [Fixtures]
-tags: ["Indonesian Super League", "Jordan Premier League", "Costa Rica Primera Division", "Azerbaijan First Division", "Turkish Cup", "Thái League 1"]
+tags: ["Indonesian Super League", "Jordan Premier League", "Egyptian Premier League", "Bahrain Premier League", "Costa Rica Primera Division", "Azerbaijan First Division"]
 image: "/assets/images/articles/2026-12-24-football-fixtures-today.png"
 image_alt: "Borneo FC Samarinda vs Arema FC - Indonesian Super League team logos, Tigoals Livescore football fixtures Thursday, 24 December 2026"
 ---
 
-Football fans can look forward to 41 matches on Thursday, 24 December 2026. Below is the complete schedule in WIB (UTC+7) from competitions such as Indonesian Super League, Jordan Premier League, Costa Rica Primera Division, Azerbaijan First Division, and other competitions, with kick-off times and match status.
+Football fans can look forward to 41 matches on Thursday, 24 December 2026. Below is the complete schedule in WIB (UTC+7) from competitions such as Indonesian Super League, Jordan Premier League, Egyptian Premier League, Bahrain Premier League, and other competitions, with kick-off times and match status.
 
 To follow scores as they happen, open the [Tigoals Livescore board](https://livescore.candil.eu.org/), which updates automatically every 30 seconds.
 
@@ -17,6 +17,9 @@ To follow scores as they happen, open the [Tigoals Livescore board](https://live
 
 - **Borneo FC Samarinda vs Arema FC** — Indonesian Super League, kick-off 15:30 WIB. [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=xvkjoi84jl4c879)
 - **Al-Jazeera vs Al-Arabi(JOR)** — Jordan Premier League, kick-off 19:00 WIB. [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=j374oi4ddgghgqo)
+- **Ceramica Cleopatra FC vs Al Ahly FC** — Egyptian Premier League, kick-off 01:00 (25 Dec) WIB. [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=vrqwni4ypj6s4qn)
+- **Petrojet vs Modern Sport FC** — Egyptian Premier League, kick-off 01:00 (25 Dec) WIB. [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=ndqmliwl6v5irkv)
+- **Al-Ramtha SC vs Al Wehdat** — Jordan Premier League, kick-off 21:00 (25 Dec) WIB. [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=g6763ipddzxco7r)
 
 The matches above are selected from the competitions followed most closely by our readers. Fixtures can change by decision of the organiser, so please double-check kick-off times before the match.
 
@@ -29,6 +32,10 @@ In the Indonesian Super League, Borneo FC Samarinda meet Arema FC at 15:30 WIB. 
 ### Al-Jazeera vs Al-Arabi(JOR)
 
 Al-Jazeera versus Al-Arabi(JOR) is on the Jordan Premier League schedule for 19:00 WIB. Whether you support the home side or the visitors, this is a fixture worth keeping an eye on. The tracker above the score list shows momentum as the match unfolds.
+
+### Ceramica Cleopatra FC vs Al Ahly FC
+
+Ceramica Cleopatra FC host Al Ahly FC in the Egyptian Premier League, with kick-off at 01:00 (25 Dec) WIB. Home advantage can matter in fixtures like this, but the visitors will be just as determined to take something from the game. Follow the live score and match tracker on the Tigoals board once the game gets under way.
 
 ## Full Fixture Schedule
 
@@ -45,12 +52,27 @@ Below is the complete list of today's fixtures grouped by competition, with kick
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
 | 19:00 | Al-Jazeera vs Al-Arabi(JOR) | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=j374oi4ddgghgqo) |
+| 21:00 (25 Dec) | Al-Ramtha SC vs Al Wehdat | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=g6763ipddzxco7r) |
+
+### Egyptian Premier League
+
+| Kick-off (WIB) | Match | Score / Status | Info |
+|---|---|---|---|
+| 01:00 (25 Dec) | Ceramica Cleopatra FC vs Al Ahly FC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=vrqwni4ypj6s4qn) |
+| 01:00 (25 Dec) | Petrojet vs Modern Sport FC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=ndqmliwl6v5irkv) |
+
+### Bahrain Premier League
+
+| Kick-off (WIB) | Match | Score / Status | Info |
+|---|---|---|---|
+| 22:00 (25 Dec) | Al-Ittifaq vs A'Ali FC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=xvkjoi2mmwrt879) |
+| 22:00 (25 Dec) | Manama Club vs Najma Manama | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=m2q15i8eey2fe76) |
 
 ### Costa Rica Primera Division
 
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
-| 09:00 | LD Alajuelense vs CS Cartagines | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=vrqwni089mzb4qn) |
+| 09:00 | LD Alajuelense vs CS Cartagines | 0 - 0 (LIVE) | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=vrqwni089mzb4qn) |
 
 ### Azerbaijan First Division
 
@@ -58,6 +80,7 @@ Below is the complete list of today's fixtures grouped by competition, with kick
 |---|---|---|---|
 | 17:00 | Baku Sporting FK vs Cebrayil | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=8lk2dire21zuz73) |
 | 17:00 | Karvan Evlakh vs Sabail FC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=34kgmio9jp6ueko) |
+| 17:00 (25 Dec) | PFK Zaqatala vs Shahdagh Qusar | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=63kv9igdy9ycx7e) |
 
 ### Turkish Cup
 
@@ -65,6 +88,7 @@ Below is the complete list of today's fixtures grouped by competition, with kick
 |---|---|---|---|
 | 17:00 | Gaziantep Futbol Kulübü vs Balikesirspor | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=oj7x9imw8nlt47g) |
 | 21:00 | Goztepe vs Corum FK | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=l6kegirxywrbv75) |
+| 23:00 | Trabzonspor vs Sebat Genclikspor | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=m2q15i8empdie76) |
 
 ### Thái League 1
 
@@ -77,7 +101,6 @@ Below is the complete list of today's fixtures grouped by competition, with kick
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
 | 19:00 | Keciorengucu vs CLB Kocaelispor | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=9gklzi5y94zfm7x) |
-| 23:00 | CLB Trabzonspor vs Sebat Genclikspor | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=m2q15i8empdie76) |
 | 00:30 (25 Dec) | Besiktas JK vs Eskisehirspor | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=xvkjoi2mg01t879) |
 
 ### Thai League 1
@@ -92,7 +115,6 @@ Below is the complete list of today's fixtures grouped by competition, with kick
 |---|---|---|---|
 | 19:50 | Al Nasr Dubai vs Khor Fakkan | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=wv78xi124o2tokr) |
 | 22:35 | Al Sharjah vs Al Ain | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=8lk2di30ze1iz73) |
-| 19:50 (25 Dec) | Al Jazira vs CLB Al Dhafra | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=edq09i2xr6maeqx) |
 | 22:40 (25 Dec) | CLB Al Ahli vs Al Wahda | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=34kgmigvl9ybeko) |
 
 ### Iraq Stars League
@@ -101,61 +123,53 @@ Below is the complete list of today's fixtures grouped by competition, with kick
 |---|---|---|---|
 | 20:00 | Al-Kahraba Club vs Mosul FC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=xvkjoi8e11dt879) |
 | 22:30 | Al Talaba vs Erbil SC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=oj7x9ix4vvdh47g) |
+| 18:00 (25 Dec) | Al Shorta vs Al Quwa Al Jawiya | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=zrkn6i4zpp0fwql) |
+| 19:30 (25 Dec) | Ghaz Al Shamal vs Al-Naft SC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=o17pjio2llyfy7j) |
+| 20:30 (25 Dec) | Al Zawraa SC vs Al Karma | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=vmqy9ivgxxwsgk9) |
+| 22:00 (25 Dec) | Al-Mina'a SC vs Al Jolan SC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=m2q15izj66mae76) |
 
 ### Cúp Emir Kuwait
 
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
 | 21:00 | Khaitan vs Al Tadamon | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=jek33imjrmot9ko) |
-| 23:05 | Al Kuwait vs Al-Fahaheel | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=o07dnin6pn1smkn) |
 
 ### Giải Ngoại hạng Ai Cập
 
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
 | 22:00 | Al Ittihad Alexandria vs ZED FC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=o07dni5l9z1hmkn) |
-| 01:00 (25 Dec) | Ceramica Cleopatra vs Al Ahly | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=vrqwni4ypj6s4qn) |
-| 01:00 (25 Dec) | CLB Petrojet vs FC tương lai | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=ndqmliwl6v5irkv) |
 
-### Giải Bóng đá vô địch Quốc gia Albania
+### Kuwaiti Emir Cup
 
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
-| 00:30 (25 Dec) | Dinamo Tirana vs KF Tirana | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=l6kegi8d5mjav75) |
-| 00:30 (25 Dec) | CLB Teuta vs Egnatia | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=zrkn6i46wvmiwql) |
+| 23:05 | Al Kuwait SC vs Al Fahaheel SC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=o07dnin6pn1smkn) |
 
-### Cúp Ông lão Hong Kong
-
-| Kick-off (WIB) | Match | Score / Status | Info |
-|---|---|---|---|
-| 14:00 (25 Dec) | Wofoo Tai Po vs Eastern AA | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=ndqmli9xj42hrkv) |
-
-### Giải bóng đá Chuyên nghiệp Myanmar
+### Albanian Super league
 
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
-| 16:00 (25 Dec) | Ayeyawady vs Sơn Vương | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=j374oi0pyzotgqo) |
+| 00:30 (25 Dec) | FC Dinamo City vs KF Tirana | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=l6kegi8d5mjav75) |
+| 00:30 (25 Dec) | Teuta Durres vs Egnatia | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=zrkn6i46wvmiwql) |
 
-### Hạng nhất Azerbaijan
-
-| Kick-off (WIB) | Match | Score / Status | Info |
-|---|---|---|---|
-| 17:00 (25 Dec) | CLB Zaqatala vs Shahdagh Qusar | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=63kv9igdy9ycx7e) |
-
-### Giải Ngoại hạng Iraq
+### Chinese Hong Kong Senior Challenge Shield
 
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
-| 18:00 (25 Dec) | CLB AI Shorta vs CLB Al Quwa Al Jawiya | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=zrkn6i4zpp0fwql) |
-| 19:30 (25 Dec) | Ghaz Al Shamal vs Al Naft | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=o17pjio2llyfy7j) |
-| 20:30 (25 Dec) | Al Zawraa vs Al Karma | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=vmqy9ivgxxwsgk9) |
-| 22:00 (25 Dec) | AL Minaa vs Al Jolan SC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=m2q15izj66mae76) |
+| 14:00 (25 Dec) | Tai Po vs Eastern SC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=ndqmli9xj42hrkv) |
 
-### Giải hạng Hai Thái Lan
+### Myanmar Professional League
 
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
-| 19:00 (25 Dec) | Chainat vs Police Tero | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=jek33i84w4mb9ko) |
+| 16:00 (25 Dec) | Ayeyawady united vs Shan United | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=j374oi0pyzotgqo) |
+
+### Thai League 2
+
+| Kick-off (WIB) | Match | Score / Status | Info |
+|---|---|---|---|
+| 19:00 (25 Dec) | Chainat Hornbill FC vs BEC Tero Sasana | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=jek33i84w4mb9ko) |
 
 ### Giải vô địch quốc gia Việt Nam
 
@@ -163,32 +177,25 @@ Below is the complete list of today's fixtures grouped by competition, with kick
 |---|---|---|---|
 | 19:15 (25 Dec) | Cong An Ha Noi FC vs Bac Ninh | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=xvkjoi86vyyh879) |
 
-### Giải hạng Hai UAE
+### United Arab Emirates Division 1 Group A
 
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
-| 19:45 (25 Dec) | Emirates Club vs Dubba Al Husun | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=j374oi4829dugqo) |
-| 19:50 (25 Dec) | CLB Al Arabi vs FC Anh Hùng Vùng Vịnh | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=g6763ipn1lwso7r) |
+| 19:45 (25 Dec) | Emirates Club vs Dibba Al-Hisn | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=j374oi4829dugqo) |
+| 19:50 (25 Dec) | Al Arabi(UAE) vs Forte Virtus | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=g6763ipn1lwso7r) |
 
-### Giải bóng đá hạng nhất Tunisia
-
-| Kick-off (WIB) | Match | Score / Status | Info |
-|---|---|---|---|
-| 20:00 (25 Dec) | CLB C.A.Bizertin vs Progres Sakiet Eddaier | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=j374oi02z48bgqo) |
-| 20:00 (25 Dec) | CLB Stade Tunisien vs Thể thao trẻ Omrane | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=m2q15izj585se76) |
-
-### Giải bóng đá chuyên nghiệp Jordan
+### United Arab Emirates Adnoc Pro-League
 
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
-| 21:00 (25 Dec) | Al Ramtha vs Al Wehdat | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=g6763ipddzxco7r) |
+| 19:50 (25 Dec) | Al-Jazira(UAE) vs Al Dhafra FC | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=edq09i2xr6maeqx) |
 
-### Giải Ngoại hạng Bahrain
+### Tunisian Professional League 1
 
 | Kick-off (WIB) | Match | Score / Status | Info |
 |---|---|---|---|
-| 22:00 (25 Dec) | Al-Ittifaq vs FC A'Ali | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=xvkjoi2mmwrt879) |
-| 22:00 (25 Dec) | Manama Club vs Al Najma | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=m2q15i8eey2fe76) |
+| 20:00 (25 Dec) | C.A.Bizertin vs Progres Sakiet Eddaier | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=j374oi02z48bgqo) |
+| 20:00 (25 Dec) | Stade tunisien vs Jeunesse Sportive Omrane | Upcoming | [Match Centre](https://tigoals.candil.eu.org/p/matchday.html?match=m2q15izj585se76) |
 
 ## How to Follow Live Scores
 
@@ -198,7 +205,7 @@ While matches are in play, live scores and LIVE, HT and FT status are available 
 
 ### Which matches are played on Thursday, 24 December 2026?
 
-There are 41 scheduled matches, including Borneo FC Samarinda vs Arema FC in the Indonesian Super League, plus fixtures from Indonesian Super League, Jordan Premier League, Costa Rica Primera Division, Azerbaijan First Division, and other competitions. The full list is in the schedule above.
+There are 41 scheduled matches, including Borneo FC Samarinda vs Arema FC in the Indonesian Super League, plus fixtures from Indonesian Super League, Jordan Premier League, Egyptian Premier League, Bahrain Premier League, and other competitions. The full list is in the schedule above.
 
 ### What time do today's matches kick off?
 
