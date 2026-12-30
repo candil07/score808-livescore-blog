@@ -1,178 +1,808 @@
 ---
-layout: default
+layout: null
 title: "Tigoals Livescore"
-description: "Tigoals livescore by Score808: live football scores, today's fixtures and results with team logos, a live match tracker and full match centre."
+description: "Tigoals Livescore: live football scores, today's fixtures and results from leagues worldwide. Tap any match for full match details and statistics."
 ---
-<section class="hero">
-  <div class="hero-copy">
-    <p class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Tigoals · live football scores</p>
-    <h1>Tigoals Livescore</h1>
-    <p class="hero-sub">Every goal, every league, one fast board. Tigoals tracks today's football fixtures, live scores and final results with team crests, competition logos and a live match tracker — refreshed every 30 seconds, no reload needed.</p>
-    <div class="hero-actions">
-      <a class="btn btn-youtube" href="https://www.youtube.com/@CandilProStudio?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe @CandilProStudio</a>
-      <button type="button" class="btn btn-share" id="share-btn">Share Tigoals</button>
-    </div>
-  </div>
-  <div class="hero-stats" aria-label="Match summary">
-    <div class="stat"><strong id="stat-live">–</strong><span>Live now</span></div>
-    <div class="stat"><strong id="stat-today">–</strong><span>Matches</span></div>
-    <div class="stat"><strong id="stat-leagues">–</strong><span>Competitions</span></div>
-  </div>
-</section>
-
-{% assign latest = site.posts | where_exp: "p", "p.image" | first %}
-{% if latest %}
-<section class="latest-article" aria-label="Latest article">
-  {% if latest.image %}<a class="latest-thumb" href="{{ latest.url | relative_url }}"><img src="{{ latest.image | relative_url }}" alt="{{ latest.image_alt | default: latest.title | escape }}" width="1200" height="630" loading="lazy"></a>{% endif %}
-  <div class="latest-body">
-    <p class="eyebrow">Latest article · {{ latest.date | date: "%d %B %Y" }}</p>
-    <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
-    {% if latest.description %}<p>{{ latest.description }}</p>{% endif %}
-    <a class="btn btn-primary" href="{{ latest.url | relative_url }}">Read Article →</a>
-  </div>
-</section>
-{% endif %}
-
-<section class="tracker-card" aria-label="Live match tracker">
-  <div class="tracker-head">
-    <div>
-      <h2>Live Match Tracker</h2>
-      <p id="tracker-title">Loading the featured live match…</p>
-    </div>
-  </div>
-  <div class="tracker-frame">
-    <iframe id="tracker-iframe" title="Tigoals live match tracker" width="1920" height="1080"
-      src="https://widgets-livetracker.nami.com/id/football?profile=g9rzlugz3uxie81&amp;trend=0&amp;id=4633232&amp;timezone=%207%3A00"
-      loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-  </div>
-  <div class="tracker-actions">
-    <a id="tracker-centre" class="btn btn-primary btn-centre" href="{{ site.main_site }}" target="_blank" rel="noopener">Open Full Match Centre ↗</a>
-    <a class="btn btn-youtube" href="https://www.youtube.com/@CandilProStudio?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe</a>
-    <button type="button" class="btn btn-share" id="share-btn-2">Share</button>
-  </div>
-  <p class="tracker-note">Tap any match below and its live tracker loads here instantly. The tracker keeps updating throughout the match.</p>
-</section>
-
-<section class="board" aria-label="Tigoals live scores board">
-  <div class="board-tools">
-    <div class="date-nav" role="group" aria-label="Choose date">
-      <button type="button" id="date-prev" class="icon-btn" aria-label="Previous day">‹</button>
-      <button type="button" id="date-today" class="btn btn-primary">Today</button>
-      <button type="button" id="date-next" class="icon-btn" aria-label="Next day">›</button>
-      <input type="date" id="date-picker" aria-label="Pick a date">
-    </div>
-    <label class="search">
-      <span class="sr-only">Search team or competition</span>
-      <input type="search" id="search" placeholder="Search team or league…" autocomplete="off">
-    </label>
-  </div>
-
-  <div class="board-meta">
-    <h2 id="board-title">Matches</h2>
-    <p class="updated"><span class="live-dot" aria-hidden="true"></span><span id="updated-at">Connecting…</span></p>
-  </div>
-
-  <div class="chips" role="tablist" aria-label="Filter matches">
-    <button type="button" class="chip is-active" data-filter="all">All <span id="count-all"></span></button>
-    <button type="button" class="chip" data-filter="live">Live <span id="count-live"></span></button>
-    <button type="button" class="chip" data-filter="upcoming">Upcoming <span id="count-upcoming"></span></button>
-    <button type="button" class="chip" data-filter="finished">Finished <span id="count-finished"></span></button>
-  </div>
-
-  <div id="matches" class="matches" aria-live="polite">
-    <div class="skeleton" aria-hidden="true"></div>
-    <div class="skeleton" aria-hidden="true"></div>
-    <div class="skeleton" aria-hidden="true"></div>
-    <p class="loading-text">Loading matches…</p>
-  </div>
-</section>
-
-<section class="seo-copy">
-  <h2>Tigoals: Live Scores, Fixtures and Results in One Place</h2>
-  <p>Looking for <strong>Tigoals</strong> livescore? You are in the right place. This Tigoals scoreboard follows football around the clock: kick-off times in your own timezone, goals the moment they go in, half-time and full-time results, and the crest of every team and competition so you can spot your match at a glance.</p>
-  <p>What makes the Tigoals board different is the live tracker. Tap any fixture and the match animation loads above, showing momentum and pressure as the game unfolds — while the score list keeps refreshing itself every 30 seconds in the background. Need line-ups, statistics or complete match information? The Match Centre button under the tracker opens the full page for the selected game on <a href="{{ site.main_site }}" target="_blank" rel="noopener">tigoals.candil.eu.org</a>.</p>
-  <p>Coverage spans the Premier League, Champions League, La Liga, Serie A, Bundesliga, Ligue 1 and Liga 1 Indonesia, plus hundreds of smaller leagues and cups that other score sites skip. Use the date arrows for yesterday's results or tomorrow's fixtures, filter to live games only on busy nights, or search straight for your club. A fresh Tigoals fixtures article is also published every morning in our <a href="{{ '/articles/' | relative_url }}">articles archive</a>.</p>
-  <h3>How Tigoals Livescore Works</h3>
-  <p>Every morning our team publishes a fixtures guide for the day ahead, selecting the matches readers care about most from leagues in Indonesia, Europe and beyond, with kick-off times converted to Western Indonesia Time (WIB). During matches, the board above refreshes automatically every 30 seconds, so goals, half-time and full-time results appear without reloading the page. Selecting any fixture loads its live tracker, which visualises momentum and pressure, and the Match Centre button opens complete information for that game.</p>
-  <p>Tigoals is an information service: we publish scores, schedules, results and match guides for football fans. We do not provide betting services and we do not stream live matches. Team and competition names and crests belong to their respective owners and are displayed only to help you identify fixtures. If you spot an incorrect kick-off time or score, the Match Centre page for that fixture is the fastest way to confirm the latest information.</p>
-  <h3>Tigoals Livescore — Frequently Asked Questions</h3>
-  <h4>What is Tigoals?</h4>
-  <p>Tigoals is a football livescore service by Score808 and Candil Pro Studio. It provides live scores, today's fixtures, results and a live match tracker for leagues worldwide, with full match information on tigoals.candil.eu.org.</p>
-  <h4>How fast do Tigoals scores update?</h4>
-  <p>The scoreboard refreshes automatically every 30 seconds while the page stays open, and the live match tracker updates continuously during a match. You never need to reload the page to see a new goal.</p>
-  <h4>How do I watch the tracker for a specific match?</h4>
-  <p>Tap or click any match in the list and its live tracker loads in the panel at the top of the page. The Match Centre button below the tracker then opens complete information for that exact fixture.</p>
-  <h4>Where can I follow Tigoals highlights and updates?</h4>
-  <p>Subscribe to <a href="https://www.youtube.com/@CandilProStudio?sub_confirmation=1" target="_blank" rel="noopener">@CandilProStudio on YouTube</a> for football content and updates, and share this Tigoals livescore page with fellow fans using the Share button.</p>
-</section>
-
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="https://tigoals.candil.eu.org/favicon.ico" sizes="any">
+<meta name="yandex-verification" content="baaa2b92c5446578">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6264483052991753" crossorigin="anonymous"></script>
+<title>Tigoals Livescore — Live Football Scores, Fixtures &amp; Results</title>
+<meta name="description" content="Tigoals Livescore: live football scores, today's fixtures and results from leagues worldwide. Tap any match for full match details and statistics.">
+<link rel="canonical" href="https://livescore.candil.eu.org/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tigoals">
+<meta property="og:title" content="Tigoals Livescore — Live Football Scores, Fixtures &amp; Results">
+<meta property="og:description" content="Live football scores, fixtures, results and match statistics on Tigoals. Fast, clean and mobile friendly.">
+<meta property="og:url" content="https://livescore.candil.eu.org/">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": "Tigoals Livescore: Live Football Scores, Fixtures & Results Today",
-  "url": {{ "/" | absolute_url | jsonify }},
-  "inLanguage": "en",
-  "description": "Tigoals livescore by Score808: live football scores, today's fixtures and results with team and competition logos, live match tracker and full match centre.",
-  "isPartOf": { "@type": "WebSite", "name": "Tigoals Livescore", "url": {{ "/" | absolute_url | jsonify }} },
-  "about": { "@type": "Thing", "name": "Football live scores" },
-  "publisher": { "@id": {{ "/" | absolute_url | append: "#organization" | jsonify }} }
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
+  "@graph": [
     {
-      "@type": "Question",
-      "name": "What is Tigoals?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Tigoals is a football livescore service by Score808 and Candil Pro Studio. It provides live scores, today's fixtures, results and a live match tracker for leagues worldwide, with full match information on tigoals.candil.eu.org." }
+      "@type": "Organization",
+      "@id": "https://livescore.candil.eu.org/#organization",
+      "name": "Tigoals",
+      "url": "https://livescore.candil.eu.org/",
+      "description": "Tigoals provides live football scores, fixtures, results and match statistics."
     },
     {
-      "@type": "Question",
-      "name": "How fast do Tigoals scores update?",
-      "acceptedAnswer": { "@type": "Answer", "text": "The scoreboard refreshes automatically every 30 seconds while the page stays open, and the live match tracker updates continuously during a match. You never need to reload the page to see a new goal." }
+      "@type": "WebSite",
+      "@id": "https://livescore.candil.eu.org/#website",
+      "name": "Tigoals Livescore",
+      "alternateName": "Tigoals",
+      "url": "https://livescore.candil.eu.org/",
+      "inLanguage": "en",
+      "publisher": { "@id": "https://livescore.candil.eu.org/#organization" }
     },
     {
-      "@type": "Question",
-      "name": "How do I watch the tracker for a specific match?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Tap or click any match in the list and its live tracker loads in the panel at the top of the page. The Match Centre button below the tracker then opens complete information for that exact fixture." }
+      "@type": "WebPage",
+      "@id": "https://livescore.candil.eu.org/#webpage",
+      "name": "Tigoals Livescore — Live Football Scores, Fixtures & Results",
+      "description": "Tigoals Livescore: live football scores, today's fixtures and results from leagues worldwide. Tap any match for full match details and statistics.",
+      "url": "https://livescore.candil.eu.org/",
+      "inLanguage": "en",
+      "isPartOf": { "@id": "https://livescore.candil.eu.org/#website" },
+      "about": { "@id": "https://livescore.candil.eu.org/#organization" }
     },
     {
-      "@type": "Question",
-      "name": "Where can I follow Tigoals highlights and updates?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Subscribe to @CandilProStudio on YouTube for football content and updates, and share the Tigoals livescore page with fellow fans using the Share button." }
+      "@type": "FAQPage",
+      "@id": "https://livescore.candil.eu.org/#faq",
+      "isPartOf": { "@id": "https://livescore.candil.eu.org/#webpage" },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Tigoals?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Tigoals is a football livescore service with live scores, fixtures, results and match statistics from leagues and tournaments around the world." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I check live scores on Tigoals?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Live matches are listed at the top of this page and update automatically. Tap any match to open its full match page with statistics." }
+        },
+        {
+          "@type": "Question",
+          "name": "Where can I see fixtures and results?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Use the Fixtures and Results tabs above the match list on this page to see upcoming matches and finished results." }
+        },
+        {
+          "@type": "Question",
+          "name": "What match statistics does Tigoals show?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Match pages include key statistics such as possession, shots, shots on target, corners, fouls and cards, plus head-to-head and recent form where available." }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Tigoals broadcast matches?",
+          "acceptedAnswer": { "@type": "Answer", "text": "No. Tigoals is a live score and match information service only. It does not broadcast or stream matches." }
+        }
+      ]
     }
   ]
 }
 </script>
-
-{% assign sorted_posts = site.posts | sort: "date" | reverse %}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "Latest Tigoals Livescore Articles",
-  "itemListOrder": "https://schema.org/ItemListOrderDescending",
-  "numberOfItems": {{ sorted_posts | size }},
-  "itemListElement": [
-    {% for post in sorted_posts limit: 5 %}
-    {
-      "@type": "ListItem",
-      "position": {{ forloop.index }},
-      "item": {
-        "@type": "BlogPosting",
-        "headline": {{ post.title | jsonify }},
-        "url": {{ post.url | absolute_url | jsonify }},
-        "datePublished": {{ post.date | date_to_xmlschema | jsonify }},
-        "dateModified": {{ post.date | date_to_xmlschema | jsonify }}{% if post.image %},
-        "image": [{{ post.image | absolute_url | jsonify }}]{% endif %}
-      }
-    }{% unless forloop.last %},{% endunless %}
-    {% endfor %}
-  ]
+<style>
+:root{
+  --navy:#0b1e3a; --ink:#16233a; --muted:#5b6b82; --line:#e3e9f2;
+  --red:#d92d20; --red-dark:#b42318; --yellow:#facc15; --soft:#f5f8fc;
+  --radius:16px;
 }
-</script>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:#fff;color:var(--ink);
+  font:16px/1.6 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin:0 auto}
 
-<script src="{{ '/assets/js/livescore.js?v=20261222b' | relative_url }}" defer></script>
+/* Header */
+.topbar{border-bottom:1px solid var(--line);background:#fff}
+.topbar-in{display:flex;align-items:center;gap:28px;min-height:64px}
+.wordmark{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:22px;letter-spacing:-.5px;color:var(--navy)}
+.wordmark .ball{width:34px;height:34px;border-radius:10px;background:var(--navy);color:var(--yellow);display:grid;place-items:center;flex:0 0 auto}
+.wordmark em{font-style:normal;color:var(--red)}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:600;font-size:14.5px;color:var(--muted);padding:10px 12px;border-radius:9px;min-height:40px;display:inline-flex;align-items:center}
+.nav a:hover{color:var(--navy);background:var(--soft)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  text-decoration:none;font-weight:800;border-radius:12px;min-height:52px;
+  padding:13px 26px;font-size:16px;line-height:1.2;text-align:center;
+  transition:background .15s,border-color .15s,transform .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 10px 24px rgba(217,45,32,.22)}
+.btn-primary:hover{background:var(--red-dark)}
+.btn-ghost{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn-ghost:hover{border-color:#c3d2e6;background:var(--soft)}
+.btn-nav{min-height:44px;padding:10px 20px;font-size:14.5px;border-radius:10px}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#fff;flex:0 0 auto;animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.55)}50%{opacity:.65;box-shadow:0 0 0 6px rgba(255,255,255,0)}}
+@media (prefers-reduced-motion:reduce){.live-dot{animation:none}html{scroll-behavior:auto}}
+
+/* Hero (ringkas — daftar match adalah isi utama) */
+.hero{padding:34px 0 8px;background:linear-gradient(180deg,#fbfcfe,#fff)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--red);text-transform:uppercase;margin:0 0 12px}
+.eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--yellow)}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.1;letter-spacing:-1.2px;color:var(--navy);margin:0 0 12px;font-weight:800;max-width:18em}
+h1 .hl{color:var(--red)}
+.lede{font-size:16.5px;color:var(--muted);margin:0;max-width:38em}
+
+/* ===== Match board: minimalis, mobile-first ===== */
+.board{padding:22px 0 8px}
+.board-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{
+  font:inherit;font-weight:700;font-size:14px;color:var(--muted);
+  background:#fff;border:1.5px solid var(--line);border-radius:999px;
+  padding:9px 16px;min-height:42px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:7px;
+}
+.tab:hover{color:var(--navy);border-color:#c3d2e6}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.tab .count{font-size:12px;font-weight:800;background:var(--soft);color:var(--navy);border-radius:999px;padding:1px 8px}
+.tab[aria-selected="true"] .count{background:rgba(255,255,255,.18);color:#fff}
+.tab .count.live{background:var(--red);color:#fff}
+.search{margin-left:auto;position:relative;flex:1 1 200px;max-width:300px}
+.search input{
+  font:inherit;font-size:14.5px;width:100%;min-height:42px;
+  padding:9px 14px 9px 38px;border:1.5px solid var(--line);border-radius:999px;
+  color:var(--ink);background:#fff;outline:none;
+}
+.search input:focus{border-color:var(--navy)}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:#93a5bd;pointer-events:none}
+.board-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12.5px;color:#8496b0;margin:8px 2px 14px}
+.board-meta button{
+  font:inherit;font-size:12.5px;font-weight:700;color:var(--navy);
+  background:none;border:0;padding:6px 2px;min-height:32px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;
+}
+.match-list{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:#fff}
+.league-head{
+  display:flex;align-items:center;gap:8px;
+  background:var(--soft);color:var(--navy);
+  font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+  padding:9px 14px;border-top:1px solid var(--line);
+}
+.league-head:first-child{border-top:0}
+.league-head img{width:18px;height:18px;object-fit:contain;flex:0 0 auto}
+.match-row{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px;min-height:60px;
+  border-top:1px solid #eef2f8;text-decoration:none;
+}
+.match-row:hover{background:#fbfcfe}
+.match-row:active{background:var(--soft)}
+.m-time{flex:0 0 52px;text-align:center;line-height:1.25}
+.m-time b{display:block;font-size:13.5px;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums}
+.m-time span{display:block;font-size:10.5px;font-weight:700;color:#93a5bd;text-transform:uppercase;letter-spacing:.05em}
+.m-time .st-live{color:var(--red)}
+.m-teams{flex:1 1 auto;min-width:0;display:grid;gap:5px}
+.m-team{display:flex;align-items:center;gap:9px;min-width:0}
+.m-team .logo{width:22px;height:22px;flex:0 0 auto;object-fit:contain}
+.m-team .badge{
+  width:22px;height:22px;flex:0 0 auto;border-radius:50%;
+  background:var(--soft);color:var(--navy);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:8.5px;font-weight:800;letter-spacing:.02em;
+}
+.m-team .name{font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m-team .name.win{font-weight:800;color:var(--navy)}
+.m-team .red{flex:0 0 auto;width:8px;height:11px;border-radius:2px;background:var(--red)}
+.m-score{flex:0 0 auto;display:grid;gap:5px;text-align:right;font-variant-numeric:tabular-nums}
+.m-score b{font-size:15px;font-weight:800;color:var(--navy);line-height:22px;min-width:18px}
+.m-score b.live{color:var(--red)}
+.m-go{flex:0 0 auto;color:#c3d2e6;font-weight:800}
+.board-state{padding:44px 22px;text-align:center;color:var(--muted)}
+.board-state p{margin:0 0 18px}
+.spinner{
+  width:34px;height:34px;margin:0 auto 16px;border-radius:50%;
+  border:3.5px solid var(--line);border-top-color:var(--red);
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation:none}}
+.show-more{width:100%;margin-top:14px}
+.board-note{font-size:12.5px;color:#8496b0;margin:12px 2px 0;text-align:center}
+
+/* Sections below the board */
+section{padding:48px 0}
+.sec-head{max-width:640px;margin-bottom:28px}
+.sec-head h2{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.8px;line-height:1.15;color:var(--navy);margin:0 0 10px;font-weight:800}
+.sec-head p{margin:0;color:var(--muted);font-size:16px}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feature{border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-decoration:none;background:#fff;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,box-shadow .15s}
+.feature:hover{border-color:#c3d2e6;box-shadow:0 12px 28px rgba(11,30,58,.08)}
+.feature .ic{width:46px;height:46px;border-radius:13px;background:var(--soft);color:var(--navy);display:grid;place-items:center}
+.feature h3{margin:0;font-size:17px;color:var(--navy);letter-spacing:-.2px}
+.feature p{margin:0;font-size:14.5px;color:var(--muted);line-height:1.55;flex:1}
+.feature .more{font-size:14px;font-weight:800;color:var(--red)}
+
+.comps{background:var(--soft);border-block:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{font-weight:700;font-size:14.5px;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:10px 18px;min-height:44px;display:inline-flex;align-items:center}
+.comps .btn{margin-top:26px}
+
+/* Ad slot: reserved space, labelled, kept away from buttons and match rows */
+.ad-wrap{padding:8px 0 0}
+.ad-slot{
+  border:1px dashed #c9d5e5;border-radius:12px;background:#fbfcfe;
+  min-height:280px;display:grid;place-items:center;text-align:center;padding:24px;
+}
+.ad-slot small{display:block;font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#93a5bd;margin-bottom:6px}
+.ad-slot span{font-size:13px;color:#a7b7cc}
+
+.faq-list{max-width:820px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;color:var(--navy);font-size:16.5px;padding:18px 36px 18px 0;position:relative;list-style:none;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:50%;transform:translateY(-50%);font-size:24px;font-weight:400;color:var(--red)}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 20px;color:var(--muted);max-width:44em}
+
+.final{background:var(--navy);border-radius:24px;padding:44px 40px;text-align:center;color:#c9d8ec}
+.final h2{color:#fff;font-size:clamp(25px,4vw,36px);letter-spacing:-.8px;margin:0 0 12px;line-height:1.15}
+.final p{margin:0 auto 26px;max-width:36em}
+.final .cta-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.final .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.final .btn-ghost:hover{background:rgba(255,255,255,.08)}
+
+footer{border-top:1px solid var(--line);padding:34px 0 42px;margin-top:56px}
+.foot{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:flex-start;justify-content:space-between}
+.foot p{margin:8px 0 0;font-size:13.5px;color:var(--muted);max-width:34em}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px}
+.foot nav a{text-decoration:none;font-weight:600;font-size:14px;color:var(--muted);padding:9px 11px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center}
+.foot nav a:hover{color:var(--navy);background:var(--soft)}
+.copy{margin-top:26px;font-size:12.5px;color:#93a5bd}
+
+@media(max-width:560px){
+  .wrap{width:calc(100% - 28px)}
+  .hero{padding:26px 0 4px}
+  section{padding:40px 0}
+  .features{grid-template-columns:1fr}
+  .final{padding:36px 22px}
+  .final .btn{flex:1 1 100%}
+  .ad-slot{min-height:250px}
+  .search{flex:1 1 100%;max-width:none;margin-left:0}
+  .match-row{gap:10px;padding:10px 12px}
+  .m-time{flex-basis:48px}
+  .m-go{display:none}
+}
+.latest-article{margin:22px auto 0;padding:16px;border:1px solid #e3e9f2;border-radius:14px;background:#fff}.latest-article small{color:#64748b;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.latest-article h2{font-size:19px;margin:6px 0}.latest-article a{color:#0b2a52;text-decoration:none}.latest-article .more{color:#1d4ed8;font-weight:700}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="wordmark" href="https://livescore.candil.eu.org/" aria-label="Tigoals Livescore home">
+      <span class="ball" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.4 15.6 10l-1.4 4.2H9.8L8.4 10 12 7.4Z"/><path d="M12 2.8v4.6M20.6 9.2 15.6 10M17.4 19.4l-3.2-5.2M6.6 19.4l3.2-5.2M3.4 9.2l5 .8"/></svg>
+      </span>
+      <span>Ti<em>goals</em></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#matches" data-goto-tab="live">Live</a>
+      <a href="#matches" data-goto-tab="fixtures">Fixtures</a>
+      <a href="#matches" data-goto-tab="results">Results</a>
+      <a href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Match Centre</a>
+    </nav>
+    <a class="btn btn-primary btn-nav" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
+  </div>
+</header>
+
+<main>
+  <div class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Tigoals Livescore</p>
+      <h1>Live football scores, <span class="hl">fixtures &amp; results</span></h1>
+      <p class="lede">Today's matches below — live scores first. Tap any match for full details and statistics. No sign-up.</p>
+    </div>
+  </div>
+
+  <!-- ===== Data pertandingan asli dari API; tiap match -> detail tigoals ===== -->
+  <div class="board wrap" id="matches">
+    <div class="board-tools">
+      <div class="tabs" role="tablist" aria-label="Match filter">
+        <button class="tab" type="button" role="tab" data-tab="all" aria-selected="true">All</button>
+        <button class="tab" type="button" role="tab" data-tab="live" aria-selected="false">Live <span class="count live" id="countLive" hidden>0</span></button>
+        <button class="tab" type="button" role="tab" data-tab="fixtures" aria-selected="false">Fixtures</button>
+        <button class="tab" type="button" role="tab" data-tab="results" aria-selected="false">Results</button>
+      </div>
+      <div class="search">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="matchSearch" type="search" placeholder="Search team or league" aria-label="Search team or league" autocomplete="off">
+      </div>
+    </div>
+    <div class="board-meta">
+      <span id="boardStatus">Loading matches…</span>
+      <button type="button" id="refreshBtn">Refresh</button>
+    </div>
+    <div class="match-list" id="matchList" aria-live="polite">
+      <div class="board-state">
+        <div class="spinner" aria-hidden="true"></div>
+        <p>Loading today's matches…</p>
+      </div>
+    </div>
+    <button class="btn btn-ghost show-more" type="button" id="showMoreBtn" hidden>Show more matches</button>
+    <p class="board-note">Kick-off times are shown in your local time. Scores refresh automatically every minute.</p>
+  </div>
+
+  {% assign latest = site.posts | first %}
+  {% if latest %}
+  <section class="wrap latest-article" aria-label="Latest article">
+    <small>Latest article · {{ latest.date | date: "%d %B %Y" }}</small>
+    <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
+    <a class="more" href="{{ latest.url | relative_url }}">Read article →</a> · <a class="more" href="{{ '/articles/' | relative_url }}">All articles</a>
+  </section>
+  {% endif %}
+
+  <section aria-labelledby="features-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="features-title">Everything matchday, in one place</h2>
+        <p>Short, clear and built for quick checks on any device.</p>
+      </div>
+      <div class="features">
+        <a class="feature" href="#matches" data-goto-tab="live">
+          <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2.5-6 4 12L16 12h5"/></svg></span>
+          <h3>Live Scores</h3>
+          <p>Goals and score changes as they happen, league by league.</p>
+          <span class="more">Check live scores →</span>
+        </a>
+        <a class="feature" href="#matches" data-goto-tab="fixtures">
+          <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+          <h3>Fixtures</h3>
+          <p>Upcoming matches with dates and kick-off times.</p>
+          <span class="more">See fixtures →</span>
+        </a>
+        <a class="feature" href="#matches" data-goto-tab="results">
+          <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>Results</h3>
+          <p>Final scores and outcomes from finished matches.</p>
+          <span class="more">View results →</span>
+        </a>
+        <a class="feature" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">
+          <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
+          <h3>Match Statistics</h3>
+          <p>Possession, shots, corners, cards, head-to-head and form.</p>
+          <span class="more">Open match centre →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="comps" aria-labelledby="comps-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="comps-title">Popular competitions</h2>
+        <p>Coverage includes these competitions and more — search the match list above to find today's games.</p>
+      </div>
+      <div class="chips">
+        <span class="chip">Premier League</span>
+        <span class="chip">La Liga</span>
+        <span class="chip">Serie A</span>
+        <span class="chip">Bundesliga</span>
+        <span class="chip">Ligue 1</span>
+        <span class="chip">Champions League</span>
+        <span class="chip">Europa League</span>
+        <span class="chip">Liga 1 Indonesia</span>
+        <span class="chip">World Cup</span>
+        <span class="chip">And many more</span>
+      </div>
+      <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Open the Match Centre</a>
+    </div>
+  </section>
+
+  <!-- AdSense: reserved space only. Paste the existing unit (slot 6112904782) inside .ad-slot when installing; do not add new units. Kept far from all buttons and match rows. -->
+  <div class="wrap ad-wrap" aria-label="Advertisement">
+    <div class="ad-slot" data-ad-slot="6112904782">
+      <div>
+        <small>Advertisement</small>
+        <span>Ad space reserved</span>
+      </div>
+    </div>
+  </div>
+
+  <section aria-labelledby="faq-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="faq-title">Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details open>
+          <summary>What is Tigoals?</summary>
+          <p>Tigoals is a football livescore service with live scores, fixtures, results and match statistics from leagues and tournaments around the world.</p>
+        </details>
+        <details>
+          <summary>How do I check live scores on Tigoals?</summary>
+          <p>Live matches are listed at the top of this page and update automatically. Tap any match to open its full match page with statistics.</p>
+        </details>
+        <details>
+          <summary>Where can I see fixtures and results?</summary>
+          <p>Use the Fixtures and Results tabs above the match list on this page to see upcoming matches and finished results.</p>
+        </details>
+        <details>
+          <summary>What match statistics does Tigoals show?</summary>
+          <p>Match pages include key statistics such as possession, shots, shots on target, corners, fouls and cards, plus head-to-head and recent form where available.</p>
+        </details>
+        <details>
+          <summary>Does Tigoals broadcast matches?</summary>
+          <p>No. Tigoals is a live score and match information service only. It does not broadcast or stream matches.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="final">
+      <h2>Never miss a goal again</h2>
+      <p>Open the Tigoals match centre for live scores, fixtures, results and statistics — free, fast and mobile friendly.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
+        <a class="btn btn-ghost" href="#matches" data-goto-tab="fixtures">Fixtures &amp; Results</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="wordmark" href="https://livescore.candil.eu.org/" aria-label="Tigoals Livescore home">
+          <span class="ball" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 7.4 15.6 10l-1.4 4.2H9.8L8.4 10 12 7.4Z"/><path d="M12 2.8v4.6M20.6 9.2 15.6 10M17.4 19.4l-3.2-5.2M6.6 19.4l3.2-5.2M3.4 9.2l5 .8"/></svg>
+          </span>
+          <span>Ti<em>goals</em></span>
+        </a>
+        <p>Tigoals Livescore — live football scores, fixtures, results and match statistics. A score and information service; matches are not broadcast here.</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="#matches" data-goto-tab="live">Live Scores</a>
+        <a href="#matches" data-goto-tab="fixtures">Fixtures</a>
+        <a href="#matches" data-goto-tab="results">Results</a>
+        <a href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Match Centre</a>
+        <a href="/articles/">Articles</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy Policy</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 Tigoals · livescore.candil.eu.org</p>
+  </div>
+</footer>
+
+
+<script>
+"use strict";
+/* ===== Tigoals Livescore homepage — data pertandingan asli =====
+   Sumber: API score/schedules (MessagePack). Parameter date WAJIB pertama,
+   lalu lang & timezone. Target global: lang=1, timezone=0 (UTC);
+   jam kick-off ditampilkan dalam waktu lokal pengunjung.
+   Setiap match -> https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/{matchId}-{slug-home}-vs-{slug-away} */
+var API = "https://dapiab.aifvfjuf56juh.cfd/api/score/schedules";
+var DETAIL = "https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/";
+var PAGE_SIZE = 80;
+
+var allMatches = [];
+var activeTab = "all";
+var query = "";
+var shownCount = PAGE_SIZE;
+var loading = false;
+var lastUpdated = null;
+
+function $(id){ return document.getElementById(id); }
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
+    return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c];
+  });
+}
+function slugify(name){
+  return String(name || "")
+    .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "") || "team";
+}
+function matchUrl(m){
+  return DETAIL + m.matchId + "-" + slugify(m.homeName) + "-vs-" + slugify(m.awayName);
+}
+/* fixLogoUrl Jalur: kedua host logo (win007 & titan007) lewat CDN cfcdn. */
+function fixLogoUrl(url){
+  if(!url) return "";
+  var u = String(url).trim();
+  if(/^https:\/\/cfcdn\.aifvfjuf56juh\.cfd\//i.test(u)) return u;
+  return u
+    .replace("http//zq.win007.com", "zqwin007")
+    .replace("http://zq.win007.com", "zqwin007")
+    .replace("https://zq.win007.com", "zqwin007")
+    .replace("http//zq.titan007.com", "zqwin007")
+    .replace("http://zq.titan007.com", "zqwin007")
+    .replace("https://zq.titan007.com", "zqwin007")
+    .replace(/^\/?/, "https://cfcdn.aifvfjuf56juh.cfd/");
+}
+function initials(name){
+  var parts = String(name || "?").replace(/[()]/g, " ").split(/\s+/).filter(Boolean);
+  var out = parts.slice(0, 2).map(function(w){ return w[0]; }).join("");
+  return (out || "?").toUpperCase();
+}
+
+/* Decoder MessagePack ringkas untuk endpoint score/schedules. */
+function decodeMsgpack(buf){
+  var b = new Uint8Array(buf), pos = 0, dv = new DataView(buf);
+  function str(n){ var s = new TextDecoder().decode(b.subarray(pos, pos + n)); pos += n; return s; }
+  function read(){
+    var c = b[pos++];
+    if(c < 0x80) return c;
+    if(c >= 0xe0) return c - 256;
+    if(c >= 0xa0 && c < 0xc0) return str(c & 0x1f);
+    if(c >= 0x90 && c < 0xa0){ var a = []; for(var i = 0; i < (c & 0x0f); i++) a.push(read()); return a; }
+    if(c >= 0x80 && c < 0x90){ var o = {}; for(var j = 0; j < (c & 0x0f); j++){ var k = read(); o[k] = read(); } return o; }
+    switch(c){
+      case 0xc0: return null;
+      case 0xc2: return false;
+      case 0xc3: return true;
+      case 0xca: var f = dv.getFloat32(pos); pos += 4; return f;
+      case 0xcb: var d = dv.getFloat64(pos); pos += 8; return d;
+      case 0xcc: return b[pos++];
+      case 0xcd: var v16 = dv.getUint16(pos); pos += 2; return v16;
+      case 0xce: var v32 = dv.getUint32(pos); pos += 4; return v32;
+      case 0xcf: var v64 = Number(dv.getBigUint64(pos)); pos += 8; return v64;
+      case 0xd0: var i8 = dv.getInt8(pos); pos += 1; return i8;
+      case 0xd1: var i16 = dv.getInt16(pos); pos += 2; return i16;
+      case 0xd2: var i32 = dv.getInt32(pos); pos += 4; return i32;
+      case 0xd3: var i64 = Number(dv.getBigInt64(pos)); pos += 8; return i64;
+      case 0xd9: return str(b[pos++]);
+      case 0xda: var n16 = dv.getUint16(pos); pos += 2; return str(n16);
+      case 0xdb: var n32 = dv.getUint32(pos); pos += 4; return str(n32);
+      case 0xdc: var a16 = dv.getUint16(pos); pos += 2; var arr = []; for(var x = 0; x < a16; x++) arr.push(read()); return arr;
+      case 0xdd: var a32 = dv.getUint32(pos); pos += 4; var arr2 = []; for(var y = 0; y < a32; y++) arr2.push(read()); return arr2;
+      case 0xde: var m16 = dv.getUint16(pos); pos += 2; var ob = {}; for(var z = 0; z < m16; z++){ var kk = read(); ob[kk] = read(); } return ob;
+      case 0xdf: var m32 = dv.getUint32(pos); pos += 4; var ob2 = {}; for(var w = 0; w < m32; w++){ var k2 = read(); ob2[k2] = read(); } return ob2;
+      case 0xc4: var b8 = b[pos++]; pos += b8; return null;
+      case 0xc5: var b16 = dv.getUint16(pos); pos += 2 + b16; return null;
+      case 0xc6: var b32 = dv.getUint32(pos); pos += 4 + b32; return null;
+      default: throw new Error("msgpack byte " + c);
+    }
+  }
+  return read();
+}
+
+function isLive(m){ return m.state > 0; }
+function isFinished(m){ return m.state === -1; }
+function isUpcoming(m){ return m.state === 0; }
+
+function statusOf(m){
+  var now = Date.now();
+  if(m.state === 1 || m.state === 3){
+    var base = m.state === 1 ? 0 : 45;
+    var start = m.startTime_t || m.matchTime_t;
+    var min = base + Math.floor((now - start) / 60000) + 1;
+    if(min < base + 1) min = base + 1;
+    if(m.state === 1 && min > 45) return "45+'";
+    if(m.state === 3 && min > 90) return "90+'";
+    return min + "'";
+  }
+  if(m.state === 2) return "HT";
+  if(m.state === 4) return "ET";
+  if(m.state === 5) return "PEN";
+  if(m.state > 0) return "LIVE";
+  if(m.state === -1) return "FT";
+  if(m.state === -10) return "CANC";
+  if(m.state < 0) return "PP";
+  return "";
+}
+function timeText(ts){
+  return new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit" }).format(new Date(ts));
+}
+function dayText(ts){
+  var d = new Date(ts), today = new Date();
+  var same = function(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); };
+  if(same(d, today)) return "";
+  var tmr = new Date(today.getTime() + 86400000);
+  if(same(d, tmr)) return "Tomorrow";
+  var yst = new Date(today.getTime() - 86400000);
+  if(same(d, yst)) return "Yesterday";
+  return new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short" }).format(d);
+}
+
+function teamRow(name, logoUrl, isWinner, redCards){
+  var logo = fixLogoUrl(logoUrl);
+  var img = logo
+    ? '<img class="logo" src="' + esc(logo) + '" alt="" loading="lazy" referrerpolicy="origin" onerror="this.outerHTML=\'<span class=&quot;badge&quot; aria-hidden=&quot;true&quot;>' + esc(initials(name)) + '</span>\'">'
+    : '<span class="badge" aria-hidden="true">' + esc(initials(name)) + "</span>";
+  return '<span class="m-team">' + img +
+    '<span class="name' + (isWinner ? " win" : "") + '">' + esc(name) + "</span>" +
+    (redCards > 0 ? '<span class="red" title="Red card" aria-label="red card"></span>' : "") +
+    "</span>";
+}
+function matchRow(m){
+  var live = isLive(m), finished = isFinished(m);
+  var showScore = live || finished;
+  var st = statusOf(m);
+  var timeCell;
+  if(live){
+    timeCell = '<b class="st-live">' + esc(st) + "</b><span>Live</span>";
+  } else if(finished){
+    timeCell = "<b>FT</b><span>" + esc(dayText(m.matchTime_t) || timeText(m.matchTime_t)) + "</span>";
+  } else if(m.state < 0){
+    timeCell = "<b>" + esc(st) + "</b><span>" + esc(dayText(m.matchTime_t) || timeText(m.matchTime_t)) + "</span>";
+  } else {
+    var day = dayText(m.matchTime_t);
+    timeCell = "<b>" + esc(timeText(m.matchTime_t)) + "</b>" + (day ? "<span>" + esc(day) + "</span>" : "");
+  }
+  var homeWin = finished && m.homeScore > m.awayScore;
+  var awayWin = finished && m.awayScore > m.homeScore;
+  var scoreCell = showScore
+    ? '<span class="m-score"><b class="' + (live ? "live" : "") + '">' + esc(m.homeScore) + '</b><b class="' + (live ? "live" : "") + '">' + esc(m.awayScore) + "</b></span>"
+    : "";
+  return '<a class="match-row" href="' + esc(matchUrl(m)) + '" aria-label="' +
+    esc(m.homeName + " vs " + m.awayName + ", " + (m.leagueEn || "")) + '">' +
+    '<span class="m-time">' + timeCell + "</span>" +
+    '<span class="m-teams">' +
+      teamRow(m.homeName, m.homeLogoUrl, homeWin, m.homeRed) +
+      teamRow(m.awayName, m.awayLogoUrl, awayWin, m.awayRed) +
+    "</span>" + scoreCell +
+    '<span class="m-go" aria-hidden="true">›</span></a>';
+}
+
+function filtered(){
+  var list = allMatches.filter(function(m){
+    if(activeTab === "live" && !isLive(m)) return false;
+    if(activeTab === "fixtures" && !(isUpcoming(m) || m.state < -1)) return false;
+    if(activeTab === "results" && !isFinished(m)) return false;
+    if(query){
+      var hay = (m.homeName + " " + m.awayName + " " + (m.leagueEn || "")).toLowerCase();
+      if(hay.indexOf(query) === -1) return false;
+    }
+    return true;
+  });
+  var rank = function(m){ return isLive(m) ? 0 : isUpcoming(m) ? 1 : isFinished(m) ? 2 : 3; };
+  list.sort(function(a, b){
+    var r = rank(a) - rank(b);
+    if(r) return r;
+    if(isFinished(a)) return b.matchTime_t - a.matchTime_t;
+    return a.matchTime_t - b.matchTime_t;
+  });
+  return list;
+}
+
+function render(){
+  var box = $("matchList");
+  var liveCount = allMatches.filter(isLive).length;
+  var badge = $("countLive");
+  badge.hidden = liveCount === 0;
+  badge.textContent = liveCount;
+
+  if(!allMatches.length){
+    box.innerHTML = '<div class="board-state"><p>Match data could not be loaded right now.</p>' +
+      '<a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Open Live Scores</a></div>';
+    $("showMoreBtn").hidden = true;
+    return;
+  }
+  var list = filtered();
+  if(!list.length){
+    var msg = query ? "No matches found for “" + esc(query) + "”."
+      : activeTab === "live" ? "No live matches right now. Check Fixtures for upcoming kick-offs."
+      : activeTab === "results" ? "No finished matches yet today."
+      : "No matches to show.";
+    box.innerHTML = '<div class="board-state"><p>' + msg + "</p></div>";
+    $("showMoreBtn").hidden = true;
+    return;
+  }
+  var page = list.slice(0, shownCount);
+  var html = "", lastLeague = null;
+  page.forEach(function(m){
+    var league = m.leagueEn || "Football";
+    if(league !== lastLeague){
+      lastLeague = league;
+      var lLogo = fixLogoUrl(m.leagueLogo);
+      html += '<div class="league-head">' +
+        (lLogo ? '<img src="' + esc(lLogo) + '" alt="" loading="lazy" referrerpolicy="origin" onerror="this.remove()">' : "") +
+        "<span>" + esc(league) + "</span></div>";
+    }
+    html += matchRow(m);
+  });
+  box.innerHTML = html;
+  var more = $("showMoreBtn");
+  more.hidden = list.length <= shownCount;
+  if(!more.hidden) more.textContent = "Show more matches (" + (list.length - shownCount) + " more)";
+}
+
+function setStatus(text){ $("boardStatus").textContent = text; }
+
+function utcDate(offsetDays){
+  var d = new Date(Date.now() + offsetDays * 86400000);
+  return d.toISOString().slice(0, 10);
+}
+function fetchDay(offset){
+  /* date WAJIB parameter pertama, lalu lang dan timezone. */
+  var url = API + "?date=" + utcDate(offset) + "&lang=1&timezone=0&_t=" + Date.now();
+  return fetch(url, { method: "GET", mode: "cors", credentials: "omit", cache: "no-store" })
+    .then(function(res){
+      if(!res.ok) throw new Error("HTTP " + res.status);
+      return res.arrayBuffer();
+    })
+    .then(function(buf){
+      var data = decodeMsgpack(buf);
+      return data.matchList || [];
+    });
+}
+function loadMatches(){
+  if(loading) return;
+  loading = true;
+  if(!allMatches.length) setStatus("Loading matches…");
+  /* Kemarin s.d. besok (UTC) supaya hari lokal pengunjung tercakup penuh. */
+  Promise.all([-1, 0, 1].map(function(offset){
+    return fetchDay(offset).catch(function(){ return null; });
+  })).then(function(groups){
+    loading = false;
+    var ok = groups.filter(function(g){ return g !== null; });
+    if(!ok.length){
+      setStatus("Could not load match data. Check your connection and tap Refresh.");
+      render();
+      return;
+    }
+    var now = Date.now();
+    var seen = {}, out = [];
+    ok.forEach(function(g){
+      g.forEach(function(m){
+        if(!m || !m.matchId || !m.homeName || !m.awayName) return;
+        if(seen[m.matchId]) return;
+        seen[m.matchId] = true;
+        /* Jendela tampil: hasil 30 jam terakhir, jadwal 48 jam ke depan, live selalu. */
+        if(isLive(m)) { out.push(m); return; }
+        if(isFinished(m) && m.matchTime_t >= now - 30 * 3600000) { out.push(m); return; }
+        if(!isFinished(m) && m.matchTime_t >= now - 6 * 3600000 && m.matchTime_t <= now + 48 * 3600000) out.push(m);
+      });
+    });
+    allMatches = out;
+    lastUpdated = new Date();
+    setStatus(allMatches.length + " matches · Updated " + timeText(lastUpdated.getTime()));
+    render();
+  });
+}
+
+function setTab(tab){
+  activeTab = tab;
+  shownCount = PAGE_SIZE;
+  document.querySelectorAll(".tab").forEach(function(el){
+    el.setAttribute("aria-selected", el.getAttribute("data-tab") === tab ? "true" : "false");
+  });
+  render();
+}
+document.querySelectorAll(".tab").forEach(function(el){
+  el.addEventListener("click", function(){ setTab(el.getAttribute("data-tab")); });
+});
+document.querySelectorAll("[data-goto-tab]").forEach(function(el){
+  el.addEventListener("click", function(){ setTab(el.getAttribute("data-goto-tab")); });
+});
+$("matchSearch").addEventListener("input", function(e){
+  query = e.target.value.trim().toLowerCase();
+  shownCount = PAGE_SIZE;
+  render();
+});
+$("showMoreBtn").addEventListener("click", function(){
+  shownCount += PAGE_SIZE;
+  render();
+});
+$("refreshBtn").addEventListener("click", loadMatches);
+
+loadMatches();
+setInterval(function(){
+  if(!document.hidden) loadMatches();
+}, 60000);
+</script>
+</body>
+</html>
