@@ -8,7 +8,7 @@
 <link rel="icon" href="https://tigoals.candil.eu.org/favicon.ico" sizes="any">
 <meta name="yandex-verification" content="baaa2b92c5446578">
 <title>Tigoals Livescore — Live Football Scores, Fixtures &amp; Results</title>
-<!-- homepage-match-list v20261230i logo-template-noreferrer-tanpa-m0 -->
+<!-- homepage-match-list v20261230j link-match-query-anti-redirect-mobile -->
 <meta name="description" content="Tigoals Livescore: live football scores, today's fixtures and results from leagues worldwide. Tap any match for full match details and statistics.">
 <link rel="canonical" href="https://livescore.candil.eu.org/">
 <meta name="robots" content="index,follow">
@@ -314,9 +314,9 @@ img{max-width:100%}
       <a href="#matches" data-goto-tab="live">Live</a>
       <a href="#matches" data-goto-tab="fixtures">Fixtures</a>
       <a href="#matches" data-goto-tab="results">Results</a>
-      <a href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Match Centre</a>
+      <a href="https://tigoals.candil.eu.org/p/livescore.html">Match Centre</a>
     </nav>
-    <a class="btn btn-primary btn-nav" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
+    <a class="btn btn-primary btn-nav" href="https://tigoals.candil.eu.org/p/livescore.html"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
   </div>
 </header>
 
@@ -396,7 +396,7 @@ img{max-width:100%}
           <p>Final scores and outcomes from finished matches.</p>
           <span class="more">View results →</span>
         </a>
-        <a class="feature" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">
+        <a class="feature" href="https://tigoals.candil.eu.org/p/livescore.html">
           <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
           <h3>Match Statistics</h3>
           <p>Possession, shots, corners, cards, head-to-head and form.</p>
@@ -424,7 +424,7 @@ img{max-width:100%}
         <span class="chip">World Cup</span>
         <span class="chip">And many more</span>
       </div>
-      <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Open the Match Centre</a>
+      <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html"><span class="live-dot" aria-hidden="true"></span>Open the Match Centre</a>
     </div>
   </section>
 
@@ -473,7 +473,7 @@ img{max-width:100%}
       <h2>Never miss a goal again</h2>
       <p>Open the Tigoals match centre for live scores, fixtures, results and statistics — free, fast and mobile friendly.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
+        <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
         <a class="btn btn-ghost" href="#matches" data-goto-tab="fixtures">Fixtures &amp; Results</a>
       </div>
     </div>
@@ -496,7 +496,7 @@ img{max-width:100%}
         <a href="#matches" data-goto-tab="live">Live Scores</a>
         <a href="#matches" data-goto-tab="fixtures">Fixtures</a>
         <a href="#matches" data-goto-tab="results">Results</a>
-        <a href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Match Centre</a>
+        <a href="https://tigoals.candil.eu.org/p/livescore.html">Match Centre</a>
         <a href="/articles/">Articles</a>
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy Policy</a>
@@ -513,9 +513,11 @@ img{max-width:100%}
    Sumber: API score/schedules (MessagePack). Parameter date WAJIB pertama,
    lalu lang & timezone. Target global: lang=1, timezone=0 (UTC);
    jam kick-off ditampilkan dalam waktu lokal pengunjung.
-   Setiap match -> https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/{matchId}-{slug-home}-vs-{slug-away} */
+   Setiap match -> https://tigoals.candil.eu.org/p/livescore.html?match={matchId}-{slug-home}-vs-{slug-away}-{kompetisi}
+   Query ?match= selamat dari redirect mobile Blogger (?m=1), hash hilang di Android.
+   Template tujuan membaca ?match= lalu merapikan URL jadi #/pertandingan/{slug}. */
 var API = "https://dapiab.aifvfjuf56juh.cfd/api/score/schedules";
-var DETAIL = "https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/";
+var DETAIL = "https://tigoals.candil.eu.org/p/livescore.html?match=";
 var PAGE_SIZE = 30;
 
 var allMatches = [];
@@ -738,7 +740,7 @@ function render(){
 
   if(!allMatches.length){
     lastRenderSig=""; box.innerHTML = '<div class="board-state"><p>Match data could not be loaded right now.</p>' +
-      '<a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Open Live Scores</a></div>';
+      '<a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html">Open Live Scores</a></div>';
     $("showMoreBtn").hidden = true;
     return;
   }
