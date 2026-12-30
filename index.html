@@ -14,7 +14,7 @@ description: "Tigoals Livescore: live football scores, today's fixtures and resu
 <meta name="yandex-verification" content="baaa2b92c5446578">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6264483052991753" crossorigin="anonymous"></script>
 <title>Tigoals Livescore — Live Football Scores, Fixtures &amp; Results</title>
-<!-- homepage-match-list v20261230b -->
+<!-- homepage-match-list v20261230c latest-from-tigoals -->
 <meta name="description" content="Tigoals Livescore: live football scores, today's fixtures and results from leagues worldwide. Tap any match for full match details and statistics.">
 <link rel="canonical" href="https://livescore.candil.eu.org/">
 <meta name="robots" content="index,follow">
@@ -281,6 +281,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 42px;margin-top:56px}
   .m-go{display:none}
 }
 .latest-article{margin:22px auto 0;padding:16px;border:1px solid #e3e9f2;border-radius:14px;background:#fff}.latest-article small{color:#64748b;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.latest-article h2{font-size:19px;margin:6px 0}.latest-article a{color:#0b2a52;text-decoration:none}.latest-article .more{color:#1d4ed8;font-weight:700}
+.latest-list{display:grid;gap:10px;margin-top:10px}.latest-item{display:flex;gap:12px;align-items:center;padding:10px;border:1px solid #e3e9f2;border-radius:12px}.latest-item img{width:84px;height:56px;object-fit:cover;border-radius:8px;flex:0 0 auto;background:#eef2f8}.latest-item .t{font-weight:700;font-size:15px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.latest-item .d{color:#64748b;font-size:12.5px;margin-top:3px}@media(max-width:560px){.latest-item img{width:68px;height:48px}.latest-item .t{font-size:14px}}
 </style>
 </head>
 <body>
@@ -340,14 +341,16 @@ footer{border-top:1px solid var(--line);padding:34px 0 42px;margin-top:56px}
     <p class="board-note">Kick-off times are shown in your local time. Scores refresh automatically every minute.</p>
   </div>
 
-  {% assign latest = site.posts | first %}
-  {% if latest %}
-  <section class="wrap latest-article" aria-label="Latest article">
-    <small>Latest article · {{ latest.date | date: "%d %B %Y" }}</small>
-    <h2><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
-    <a class="more" href="{{ latest.url | relative_url }}">Read article →</a> · <a class="more" href="{{ '/articles/' | relative_url }}">All articles</a>
+  <section class="wrap latest-article" aria-label="Latest articles">
+    <small>Latest articles · tigoals.candil.eu.org</small>
+    <div class="latest-list" id="latestList">
+      {% assign latest = site.posts | first %}
+      {% if latest %}
+      <a class="latest-item" href="{{ latest.url | relative_url }}"><span><span class="t">{{ latest.title }}</span><span class="d">{{ latest.date | date: "%d %B %Y" }}</span></span></a>
+      {% endif %}
+    </div>
+    <p style="margin:12px 0 0"><a class="more" href="https://tigoals.candil.eu.org/">More articles on Tigoals →</a></p>
   </section>
-  {% endif %}
 
   <section aria-labelledby="features-title">
     <div class="wrap">
@@ -814,6 +817,34 @@ loadMatches();
 setInterval(function(){
   if(!document.hidden) loadMatches();
 }, 60000);
+</script>
+<script>
+(function(){
+  var box=document.getElementById("latestList"); if(!box) return;
+  function esc(x){return String(x==null?"":x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+  window.__tigoalsLatest=function(data){
+    try{
+      var entries=(data&&data.feed&&data.feed.entry)||[];
+      var items=entries.slice(0,6).map(function(e){
+        var link=""; (e.link||[]).forEach(function(l){ if(l.rel==="alternate") link=l.href; });
+        var thumb=(e["media$thumbnail"]&&e["media$thumbnail"].url)||"";
+        if(thumb) thumb=thumb.replace("/s72-c/","/s320/");
+        var d=new Date(e.published&&e.published.$t);
+        var ds=isNaN(d)?"":d.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+        return {title:(e.title&&e.title.$t)||"",link:link,thumb:thumb,date:ds};
+      }).filter(function(x){return x.title&&/^https:\/\/tigoals\.candil\.eu\.org\//.test(x.link);});
+      if(!items.length) return;
+      box.innerHTML=items.map(function(x){
+        return '<a class="latest-item" href="'+esc(x.link)+'">'
+          +(x.thumb?'<img src="'+esc(x.thumb)+'" alt="" width="84" height="56" loading="lazy">':"")
+          +'<span><span class="t">'+esc(x.title)+'</span><span class="d">'+esc(x.date)+'</span></span></a>';
+      }).join("");
+    }catch(err){/* fallback Jekyll tetap tampil */}
+  };
+  var s=document.createElement("script");
+  s.src="https://tigoals.candil.eu.org/feeds/posts/default?alt=json-in-script&max-results=6&callback=__tigoalsLatest";
+  s.async=true; document.body.appendChild(s);
+})();
 </script>
 </body>
 </html>
