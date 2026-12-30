@@ -14,6 +14,7 @@ description: "Tigoals Livescore: live football scores, today's fixtures and resu
 <meta name="yandex-verification" content="baaa2b92c5446578">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6264483052991753" crossorigin="anonymous"></script>
 <title>Tigoals Livescore — Live Football Scores, Fixtures &amp; Results</title>
+<!-- homepage-match-list v20261230b -->
 <meta name="description" content="Tigoals Livescore: live football scores, today's fixtures and results from leagues worldwide. Tap any match for full match details and statistics.">
 <link rel="canonical" href="https://livescore.candil.eu.org/">
 <meta name="robots" content="index,follow">
@@ -134,7 +135,7 @@ a{color:inherit}
 @media (prefers-reduced-motion:reduce){.live-dot{animation:none}html{scroll-behavior:auto}}
 
 /* Hero (ringkas — daftar match adalah isi utama) */
-.hero{padding:34px 0 8px;background:linear-gradient(180deg,#fbfcfe,#fff)}
+.hero{padding:16px 0 2px;background:linear-gradient(180deg,#fbfcfe,#fff)}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.12em;color:var(--red);text-transform:uppercase;margin:0 0 12px}
 .eyebrow::before{content:"";width:26px;height:3px;border-radius:2px;background:var(--yellow)}
 h1{font-size:clamp(28px,4.6vw,44px);line-height:1.1;letter-spacing:-1.2px;color:var(--navy);margin:0 0 12px;font-weight:800;max-width:18em}
@@ -142,7 +143,7 @@ h1 .hl{color:var(--red)}
 .lede{font-size:16.5px;color:var(--muted);margin:0;max-width:38em}
 
 /* ===== Match board: minimalis, mobile-first ===== */
-.board{padding:22px 0 8px}
+.board{padding:12px 0 8px}
 .board-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tab{
@@ -493,7 +494,7 @@ footer{border-top:1px solid var(--line);padding:34px 0 42px;margin-top:56px}
    Setiap match -> https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/{matchId}-{slug-home}-vs-{slug-away} */
 var API = "https://dapiab.aifvfjuf56juh.cfd/api/score/schedules";
 var DETAIL = "https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/";
-var PAGE_SIZE = 80;
+var PAGE_SIZE = 30;
 
 var allMatches = [];
 var activeTab = "all";
@@ -750,10 +751,21 @@ function loadMatches(){
     loading = false;
     var ok = groups.filter(function(g){ return g !== null; });
     if(!ok.length){
-      setStatus("Could not load match data. Check your connection and tap Refresh.");
-      render();
+      /* Cadangan: daftar JSON merge/schedules bila jalur utama gagal di browser. */
+      fetch("https://dapiab.aifvfjuf56juh.cfd/api/merge/schedules?d=idn.tigoals246.com&lang=1&_t=" + Date.now(),
+        { method: "GET", mode: "cors", credentials: "omit", cache: "no-store" })
+        .then(function(res){ if(!res.ok) throw new Error("HTTP " + res.status); return res.json(); })
+        .then(function(data){ applyMatches([data.matchList || []]); })
+        .catch(function(){
+          setStatus("Could not load match data. Check your connection and tap Refresh.");
+          render();
+        });
       return;
     }
+    applyMatches(ok);
+  });
+}
+function applyMatches(ok){
     var now = Date.now();
     var seen = {}, out = [];
     ok.forEach(function(g){
@@ -771,7 +783,6 @@ function loadMatches(){
     lastUpdated = new Date();
     setStatus(allMatches.length + " matches · Updated " + timeText(lastUpdated.getTime()));
     render();
-  });
 }
 
 function setTab(tab){
