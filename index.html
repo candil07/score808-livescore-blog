@@ -1,8 +1,3 @@
----
-layout: null
-title: "Tigoals Livescore"
-description: "Tigoals Livescore: live football scores, today's fixtures and results from leagues worldwide. Tap any match for full match details and statistics."
----
 <!doctype html>
 <html lang="en">
 <head>
@@ -13,7 +8,7 @@ description: "Tigoals Livescore: live football scores, today's fixtures and resu
 <link rel="icon" href="https://tigoals.candil.eu.org/favicon.ico" sizes="any">
 <meta name="yandex-verification" content="baaa2b92c5446578">
 <title>Tigoals Livescore — Live Football Scores, Fixtures &amp; Results</title>
-<!-- homepage-match-list v20261230h logo-asli-weserv-android-tap -->
+<!-- homepage-match-list v20261230i logo-template-noreferrer-tanpa-m0 -->
 <meta name="description" content="Tigoals Livescore: live football scores, today's fixtures and results from leagues worldwide. Tap any match for full match details and statistics.">
 <link rel="canonical" href="https://livescore.candil.eu.org/">
 <meta name="robots" content="index,follow">
@@ -196,7 +191,7 @@ h1 .hl{color:var(--red)}
 .m-time .st-live{color:var(--red)}
 .m-teams{flex:1 1 auto;min-width:0;display:grid;gap:5px}
 .m-team{display:flex;align-items:center;gap:9px;min-width:0}
-.m-team .logo{width:22px;height:22px;flex:0 0 auto;object-fit:contain}.league-logo{width:18px;height:18px;object-fit:contain;flex:0 0 auto}
+.logo-wrap{position:relative;width:24px;height:24px;flex:0 0 auto;border-radius:50%;background:#fff;display:grid;place-items:center;overflow:hidden;border:1px solid #dbe4f0}.logo-wrap .ini{font-weight:700;font-size:10px;color:#1d4ed8}.logo-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:2px;background:#fff}.logo-wrap.lg{width:20px;height:20px}.logo-wrap.lg .ini{font-size:8px}
 .m-team .badge{
   width:22px;height:22px;flex:0 0 auto;border-radius:50%;
   background:var(--soft);color:var(--navy);border:1px solid var(--line);
@@ -319,9 +314,9 @@ img{max-width:100%}
       <a href="#matches" data-goto-tab="live">Live</a>
       <a href="#matches" data-goto-tab="fixtures">Fixtures</a>
       <a href="#matches" data-goto-tab="results">Results</a>
-      <a href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/">Match Centre</a>
+      <a href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Match Centre</a>
     </nav>
-    <a class="btn btn-primary btn-nav" href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
+    <a class="btn btn-primary btn-nav" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
   </div>
 </header>
 
@@ -401,7 +396,7 @@ img{max-width:100%}
           <p>Final scores and outcomes from finished matches.</p>
           <span class="more">View results →</span>
         </a>
-        <a class="feature" href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/">
+        <a class="feature" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">
           <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
           <h3>Match Statistics</h3>
           <p>Possession, shots, corners, cards, head-to-head and form.</p>
@@ -429,7 +424,7 @@ img{max-width:100%}
         <span class="chip">World Cup</span>
         <span class="chip">And many more</span>
       </div>
-      <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Open the Match Centre</a>
+      <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Open the Match Centre</a>
     </div>
   </section>
 
@@ -478,7 +473,7 @@ img{max-width:100%}
       <h2>Never miss a goal again</h2>
       <p>Open the Tigoals match centre for live scores, fixtures, results and statistics — free, fast and mobile friendly.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
+        <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
         <a class="btn btn-ghost" href="#matches" data-goto-tab="fixtures">Fixtures &amp; Results</a>
       </div>
     </div>
@@ -501,7 +496,7 @@ img{max-width:100%}
         <a href="#matches" data-goto-tab="live">Live Scores</a>
         <a href="#matches" data-goto-tab="fixtures">Fixtures</a>
         <a href="#matches" data-goto-tab="results">Results</a>
-        <a href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/">Match Centre</a>
+        <a href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Match Centre</a>
         <a href="/articles/">Articles</a>
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy Policy</a>
@@ -518,9 +513,9 @@ img{max-width:100%}
    Sumber: API score/schedules (MessagePack). Parameter date WAJIB pertama,
    lalu lang & timezone. Target global: lang=1, timezone=0 (UTC);
    jam kick-off ditampilkan dalam waktu lokal pengunjung.
-   Setiap match -> https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/{matchId}-{slug-home}-vs-{slug-away} */
+   Setiap match -> https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/{matchId}-{slug-home}-vs-{slug-away} */
 var API = "https://dapiab.aifvfjuf56juh.cfd/api/score/schedules";
-var DETAIL = "https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/";
+var DETAIL = "https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/";
 var PAGE_SIZE = 30;
 
 var allMatches = [];
@@ -546,7 +541,10 @@ function slugify(name){
     .replace(/^-+|-+$/g, "") || "team";
 }
 function matchUrl(m){
-  return DETAIL + m.matchId + "-" + slugify(m.homeName) + "-vs-" + slugify(m.awayName);
+  var base = slugify(m.homeName) + "-vs-" + slugify(m.awayName);
+  var league = slugify(String(m.leagueEn || "").replace(/^[^:]+:\s*/, ""));
+  var slug = league && (base.length + league.length + 1) <= 80 ? base + "-" + league : base;
+  return DETAIL + m.matchId + "-" + slug.slice(0, 80).replace(/-+$/, "");
 }
 var FLAG_CODES={"indonesia":"id","england":"gb-eng","scotland":"gb-sct","wales":"gb-wls","northern ireland":"gb-nir","spain":"es","germany":"de","italy":"it","france":"fr","netherlands":"nl","holland":"nl","portugal":"pt","belgium":"be","turkey":"tr","turkiye":"tr","greece":"gr","austria":"at","switzerland":"ch","denmark":"dk","norway":"no","sweden":"se","finland":"fi","poland":"pl","czech republic":"cz","czechia":"cz","croatia":"hr","serbia":"rs","ukraine":"ua","russia":"ru","romania":"ro","hungary":"hu","bulgaria":"bg","slovakia":"sk","slovenia":"si","ireland":"ie","iceland":"is","albania":"al","bosnia and herzegovina":"ba","montenegro":"me","north macedonia":"mk","kosovo":"xk","cyprus":"cy","malta":"mt","luxembourg":"lu","estonia":"ee","latvia":"lv","lithuania":"lt","belarus":"by","moldova":"md","georgia":"ge","armenia":"am","azerbaijan":"az","kazakhstan":"kz","israel":"il","saudi arabia":"sa","qatar":"qa","united arab emirates":"ae","iran":"ir","iraq":"iq","japan":"jp","south korea":"kr","korea republic":"kr","china":"cn","india":"in","thailand":"th","vietnam":"vn","malaysia":"my","singapore":"sg","philippines":"ph","australia":"au","new zealand":"nz","usa":"us","united states":"us","canada":"ca","mexico":"mx","brazil":"br","argentina":"ar","chile":"cl","colombia":"co","peru":"pe","uruguay":"uy","paraguay":"py","ecuador":"ec","bolivia":"bo","venezuela":"ve","south africa":"za","egypt":"eg","morocco":"ma","algeria":"dz","tunisia":"tn","nigeria":"ng","ghana":"gh","cameroon":"cm","senegal":"sn","europe":"eu"};
 function flagForLeague(league){
@@ -556,18 +554,39 @@ function flagForLeague(league){
   var label=code.toUpperCase().replace("GB-","");
   return '<img class="flag" width="20" height="15" src="https://flagcdn.com/w40/'+code+'.png" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=&quot;flag-code&quot; aria-hidden=&quot;true&quot;>'+label+'</span>\'">';
 }
-/* Logo ASLI via proxy weserv dari host asal zq.titan007.com (terbukti 200).
-   cfcdn menolak Referer livescore (400), win007 langsung gagal, weserv+cfcdn/win007 404. */
-function logoSrc(url,size){
+/* Referensi template Blogger Jalur: fixLogoUrl -> cfcdn/zqwin007 + logoHtml
+   (badge inisial di belakang, img di atas, onerror logoError).
+   Di template logo tampil karena domain tigoals.candil.eu.org diizinkan cfcdn;
+   homepage livescore.candil.eu.org ditolak cfcdn 400. Path Image/... yang sama
+   dibawa host asal zq.titan007.com + referrerpolicy no-referrer (terbukti 200;
+   dengan Referer livescore koneksi ditutup / weserv 404), cadangan weserv
+   tanpa output=png, terakhir badge inisial template tetap tampil (tidak kosong). */
+function logoPath(url){
   var m=String(url||"").match(/(Image\/.+)$/i);
-  if(!m) return "";
-  var path=m[1].split("?")[0];
-  return "https://images.weserv.nl/?url="+encodeURIComponent("zq.titan007.com/"+path)+
-    "&w="+(size||44)+"&h="+(size||44)+"&fit=contain&output=png";
+  return m ? m[1].split("?")[0] : "";
 }
-window.logoFail=function(el){
-  el.outerHTML='<span class="badge" aria-hidden="true">'+(el.getAttribute("data-ini")||"?")+"</span>";
+function logoSrc(url){
+  var path=logoPath(url);
+  return path ? "https://zq.titan007.com/"+path : "";
+}
+function logoFallbackSrc(url){
+  var path=logoPath(url);
+  return path ? "https://images.weserv.nl/?url="+encodeURIComponent("zq.titan007.com/"+path)+"&w=44&h=44&fit=contain" : "";
+}
+window.logoError=function(el){
+  var fb=el.getAttribute("data-fallback");
+  if(fb && el.src!==fb){ el.setAttribute("data-fallback",""); el.src=fb; return; }
+  el.remove();
 };
+var logoSeq=0;
+function logoHtml(name,url,cls){
+  logoSeq++;
+  var src=logoSrc(url);
+  var eager=logoSeq<=24;
+  return '<span class="logo-wrap'+(cls?" "+cls:"")+'" aria-hidden="true"><span class="ini">'+esc(initials(name))+"</span>"+
+    (src?'<img src="'+esc(src)+'" alt="" width="24" height="24" loading="'+(eager?"eager":"lazy")+'" decoding="async" referrerpolicy="no-referrer" data-fallback="'+esc(logoFallbackSrc(url))+'" onerror="logoError(this)">':"")+
+    "</span>";
+}
 function initials(name){
   var parts = String(name || "?").replace(/[()]/g, " ").split(/\s+/).filter(Boolean);
   var out = parts.slice(0, 2).map(function(w){ return w[0]; }).join("");
@@ -654,11 +673,7 @@ function dayText(ts){
 }
 
 function teamRow(name, logoUrl, isWinner, redCards){
-  var src = logoSrc(logoUrl, 44);
-  var img = src
-    ? '<img class="logo" src="' + esc(src) + '" alt="" width="22" height="22" loading="lazy" decoding="async" data-ini="' + esc(initials(name)) + '" onerror="logoFail(this)">'
-    : '<span class="badge" aria-hidden="true">' + esc(initials(name)) + "</span>";
-  return '<span class="m-team">' + img +
+  return '<span class="m-team">' + logoHtml(name, logoUrl, "") +
     '<span class="name' + (isWinner ? " win" : "") + '">' + esc(name) + "</span>" +
     (redCards > 0 ? '<span class="red" title="Red card" aria-label="red card"></span>' : "") +
     "</span>";
@@ -723,7 +738,7 @@ function render(){
 
   if(!allMatches.length){
     lastRenderSig=""; box.innerHTML = '<div class="board-state"><p>Match data could not be loaded right now.</p>' +
-      '<a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/">Open Live Scores</a></div>';
+      '<a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Open Live Scores</a></div>';
     $("showMoreBtn").hidden = true;
     return;
   }
@@ -748,9 +763,7 @@ function render(){
     var league = m.leagueEn || "Football";
     if(league !== lastLeague){
       lastLeague = league;
-      var lgSrc = logoSrc(m.leagueLogo, 36);
-      html += '<div class="league-head">' + flagForLeague(league) +
-        (lgSrc ? '<img class="league-logo" src="' + esc(lgSrc) + '" alt="" width="18" height="18" loading="lazy" decoding="async" onerror="this.remove()">' : "") +
+      html += '<div class="league-head">' + flagForLeague(league) + logoHtml(league, m.leagueLogo, "lg") +
         "<span>" + esc(league) + "</span></div>";
     }
     html += matchRow(m);
