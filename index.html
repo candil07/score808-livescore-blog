@@ -13,7 +13,7 @@ description: "Tigoals Livescore: live football scores, today's fixtures and resu
 <link rel="icon" href="https://tigoals.candil.eu.org/favicon.ico" sizes="any">
 <meta name="yandex-verification" content="baaa2b92c5446578">
 <title>Tigoals Livescore — Live Football Scores, Fixtures &amp; Results</title>
-<!-- homepage-match-list v20261230g match-id-minute-no-logo-cdn -->
+<!-- homepage-match-list v20261230h logo-asli-weserv-android-tap -->
 <meta name="description" content="Tigoals Livescore: live football scores, today's fixtures and results from leagues worldwide. Tap any match for full match details and statistics.">
 <link rel="canonical" href="https://livescore.candil.eu.org/">
 <meta name="robots" content="index,follow">
@@ -182,8 +182,8 @@ h1 .hl{color:var(--red)}
 .league-head .flag{width:20px;height:15px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(11,42,82,.12)}
 .flag-code{flex:0 0 auto;font-size:10px;font-weight:800;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:4px;padding:1px 4px;letter-spacing:.04em}
 .match-row{
-  display:flex;align-items:center;gap:12px;position:relative;z-index:1;
-  padding:10px 14px;min-height:60px;touch-action:manipulation;
+  display:flex;align-items:center;gap:12px;position:relative;z-index:2;isolation:isolate;
+  padding:10px 14px;min-height:64px;touch-action:manipulation;
   -webkit-tap-highlight-color:transparent;
   border-top:1px solid #eef2f8;text-decoration:none;
 }
@@ -196,7 +196,7 @@ h1 .hl{color:var(--red)}
 .m-time .st-live{color:var(--red)}
 .m-teams{flex:1 1 auto;min-width:0;display:grid;gap:5px}
 .m-team{display:flex;align-items:center;gap:9px;min-width:0}
-.m-team .logo{width:22px;height:22px;flex:0 0 auto;object-fit:contain}
+.m-team .logo{width:22px;height:22px;flex:0 0 auto;object-fit:contain}.league-logo{width:18px;height:18px;object-fit:contain;flex:0 0 auto}
 .m-team .badge{
   width:22px;height:22px;flex:0 0 auto;border-radius:50%;
   background:var(--soft);color:var(--navy);border:1px solid var(--line);
@@ -319,9 +319,9 @@ img{max-width:100%}
       <a href="#matches" data-goto-tab="live">Live</a>
       <a href="#matches" data-goto-tab="fixtures">Fixtures</a>
       <a href="#matches" data-goto-tab="results">Results</a>
-      <a href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Match Centre</a>
+      <a href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/">Match Centre</a>
     </nav>
-    <a class="btn btn-primary btn-nav" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
+    <a class="btn btn-primary btn-nav" href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
   </div>
 </header>
 
@@ -401,7 +401,7 @@ img{max-width:100%}
           <p>Final scores and outcomes from finished matches.</p>
           <span class="more">View results →</span>
         </a>
-        <a class="feature" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">
+        <a class="feature" href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/">
           <span class="ic" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>
           <h3>Match Statistics</h3>
           <p>Possession, shots, corners, cards, head-to-head and form.</p>
@@ -429,7 +429,7 @@ img{max-width:100%}
         <span class="chip">World Cup</span>
         <span class="chip">And many more</span>
       </div>
-      <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Open the Match Centre</a>
+      <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Open the Match Centre</a>
     </div>
   </section>
 
@@ -478,7 +478,7 @@ img{max-width:100%}
       <h2>Never miss a goal again</h2>
       <p>Open the Tigoals match centre for live scores, fixtures, results and statistics — free, fast and mobile friendly.</p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
+        <a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/"><span class="live-dot" aria-hidden="true"></span>Live Scores</a>
         <a class="btn btn-ghost" href="#matches" data-goto-tab="fixtures">Fixtures &amp; Results</a>
       </div>
     </div>
@@ -501,7 +501,7 @@ img{max-width:100%}
         <a href="#matches" data-goto-tab="live">Live Scores</a>
         <a href="#matches" data-goto-tab="fixtures">Fixtures</a>
         <a href="#matches" data-goto-tab="results">Results</a>
-        <a href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Match Centre</a>
+        <a href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/">Match Centre</a>
         <a href="/articles/">Articles</a>
         <a href="/about/">About</a>
         <a href="/privacy/">Privacy Policy</a>
@@ -518,9 +518,9 @@ img{max-width:100%}
    Sumber: API score/schedules (MessagePack). Parameter date WAJIB pertama,
    lalu lang & timezone. Target global: lang=1, timezone=0 (UTC);
    jam kick-off ditampilkan dalam waktu lokal pengunjung.
-   Setiap match -> https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/{matchId}-{slug-home}-vs-{slug-away} */
+   Setiap match -> https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/{matchId}-{slug-home}-vs-{slug-away} */
 var API = "https://dapiab.aifvfjuf56juh.cfd/api/score/schedules";
-var DETAIL = "https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/";
+var DETAIL = "https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/";
 var PAGE_SIZE = 30;
 
 var allMatches = [];
@@ -556,7 +556,18 @@ function flagForLeague(league){
   var label=code.toUpperCase().replace("GB-","");
   return '<img class="flag" width="20" height="15" src="https://flagcdn.com/w40/'+code+'.png" alt="" loading="lazy" decoding="async" onerror="this.outerHTML=\'<span class=&quot;flag-code&quot; aria-hidden=&quot;true&quot;>'+label+'</span>\'">';
 }
-/* Logo CDN TIDAK dimuat dari domain livescore: CDN menolak Referer domain ini (400 di konsol). Badge inisial langsung. */
+/* Logo ASLI via proxy weserv dari host asal zq.titan007.com (terbukti 200).
+   cfcdn menolak Referer livescore (400), win007 langsung gagal, weserv+cfcdn/win007 404. */
+function logoSrc(url,size){
+  var m=String(url||"").match(/(Image\/.+)$/i);
+  if(!m) return "";
+  var path=m[1].split("?")[0];
+  return "https://images.weserv.nl/?url="+encodeURIComponent("zq.titan007.com/"+path)+
+    "&w="+(size||44)+"&h="+(size||44)+"&fit=contain&output=png";
+}
+window.logoFail=function(el){
+  el.outerHTML='<span class="badge" aria-hidden="true">'+(el.getAttribute("data-ini")||"?")+"</span>";
+};
 function initials(name){
   var parts = String(name || "?").replace(/[()]/g, " ").split(/\s+/).filter(Boolean);
   var out = parts.slice(0, 2).map(function(w){ return w[0]; }).join("");
@@ -643,7 +654,10 @@ function dayText(ts){
 }
 
 function teamRow(name, logoUrl, isWinner, redCards){
-  var img = '<span class="badge" aria-hidden="true">' + esc(initials(name)) + "</span>";
+  var src = logoSrc(logoUrl, 44);
+  var img = src
+    ? '<img class="logo" src="' + esc(src) + '" alt="" width="22" height="22" loading="lazy" decoding="async" data-ini="' + esc(initials(name)) + '" onerror="logoFail(this)">'
+    : '<span class="badge" aria-hidden="true">' + esc(initials(name)) + "</span>";
   return '<span class="m-team">' + img +
     '<span class="name' + (isWinner ? " win" : "") + '">' + esc(name) + "</span>" +
     (redCards > 0 ? '<span class="red" title="Red card" aria-label="red card"></span>' : "") +
@@ -709,7 +723,7 @@ function render(){
 
   if(!allMatches.length){
     lastRenderSig=""; box.innerHTML = '<div class="board-state"><p>Match data could not be loaded right now.</p>' +
-      '<a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html#/pertandingan/">Open Live Scores</a></div>';
+      '<a class="btn btn-primary" href="https://tigoals.candil.eu.org/p/livescore.html?m=0#/pertandingan/">Open Live Scores</a></div>';
     $("showMoreBtn").hidden = true;
     return;
   }
@@ -734,7 +748,9 @@ function render(){
     var league = m.leagueEn || "Football";
     if(league !== lastLeague){
       lastLeague = league;
+      var lgSrc = logoSrc(m.leagueLogo, 36);
       html += '<div class="league-head">' + flagForLeague(league) +
+        (lgSrc ? '<img class="league-logo" src="' + esc(lgSrc) + '" alt="" width="18" height="18" loading="lazy" decoding="async" onerror="this.remove()">' : "") +
         "<span>" + esc(league) + "</span></div>";
     }
     html += matchRow(m);
@@ -886,7 +902,7 @@ setInterval(function(){
 })();
 </script>
 <script>
-window.addEventListener("load",function(){var load=function(){var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6264483052991753";document.head.appendChild(s);};if("requestIdleCallback" in window)requestIdleCallback(load,{timeout:3000});else setTimeout(load,1200);});
+window.addEventListener("load",function(){var done=false;var load=function(){if(done)return;done=true;var s=document.createElement("script");s.async=true;s.crossOrigin="anonymous";s.src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6264483052991753";document.head.appendChild(s);};var slot=document.querySelector(".ad-wrap");if(slot&&"IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();load();}},{rootMargin:"200px"});io.observe(slot);}else setTimeout(load,8000);});
 </script>
 </body>
 </html>
